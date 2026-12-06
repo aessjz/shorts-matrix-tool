@@ -10,12 +10,12 @@
 
 ## 一、下载最新版
 
-**点击下载：[最新版安装包（Releases）](../../releases/latest)**
+**点击下载：[最新版（Releases）](../../releases/latest)**
 
-- 附件名 `ShortsMatrixTool-1.6.86-Setup.exe`（504 MB），下载后双击即可运行，无需安装 Python
-- SHA256：`2E7625C32487A6C850C7F52C5686C9FE5C2D563103FF19FE1578E370028BD06A`
+- **推荐下载完整便携包** `ShortsMatrixTool-1.6.86-Portable.zip`（907 MB）：解压即用，已内置 Python 运行时、ffmpeg / ffprobe、字幕识别与声音克隆模型，不需要另装任何环境
+- 只想更新程序本体可用 `ShortsMatrixTool-1.6.86-Setup.exe`（504 MB），但必须自备 ffmpeg 与 `models/` 才能合成视频、做声音克隆
 - 首次启动会在程序目录自动生成 `data/`、`static/` 等运行目录
-- 系统要求：Windows 10 / 11 64 位，建议 8GB 以上内存
+- 系统要求：Windows 10 / 11 64 位，建议 8GB 内存、5GB 可用空间；Win11 与较新的 Win10 自带 WebView2
 
 > 源码在本仓库，成品安装在 Releases 页面。两者是同一份代码。
 
