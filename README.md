@@ -6,11 +6,15 @@
 ![平台](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![协议](https://img.shields.io/badge/license-MIT-green)
 
+[![下载完整版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E5%AE%8C%E6%95%B4%E7%89%88%20907MB-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/ShortsMatrixTool-1.6.86-Portable.zip)
+
 ---
 
 ## 一、下载最新版
 
-**点击下载：[最新版（Releases）](../../releases/latest)**
+**👉 [点击直接下载完整便携包（907 MB）](https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/ShortsMatrixTool-1.6.86-Portable.zip)**
+
+这一个包就是完整版：Python 运行时、ffmpeg / ffprobe、字幕识别模型、声音克隆模型全部内含，解压双击 `ShortsMatrixTool.exe` 即可完整运行，不需要另外安装任何环境或插件。
 
 - **推荐下载完整便携包** `ShortsMatrixTool-1.6.86-Portable.zip`（907 MB）：解压即用，已内置 Python 运行时、ffmpeg / ffprobe、字幕识别与声音克隆模型，不需要另装任何环境
 - 只想更新程序本体可用 `ShortsMatrixTool-1.6.86-Setup.exe`（504 MB），但必须自备 ffmpeg 与 `models/` 才能合成视频、做声音克隆
