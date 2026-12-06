@@ -1,4 +1,4 @@
-# 数字人视频生成器 - 抖音发布器（流程沉淀自历次实战验证）
+# 奇异点AI多维剪辑工具 - 抖音发布器（流程沉淀自历次实战验证）
 import os
 
 from ... import config as cfgmod

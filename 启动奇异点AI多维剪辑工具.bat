@@ -1,9 +1,9 @@
 @echo off
-title 数字人视频生成器
+title 奇异点AI多维剪辑工具
 cd /d "%~dp0"
 
-if exist "数字人视频生成器.exe" (
-  start "" "数字人视频生成器.exe"
+if exist "奇异点AI多维剪辑工具.exe" (
+  start "" "奇异点AI多维剪辑工具.exe"
   exit
 )
 
@@ -20,9 +20,9 @@ if errorlevel 1 (
   python -m pip install -r requirements.txt
 )
 
-echo 正在启动 数字人视频生成器 ...
+echo 正在启动 奇异点AI多维剪辑工具 ...
 echo 服务地址: http://127.0.0.1:8787（浏览器将自动打开）
-start "数字人服务" /min cmd /k "cd /d ""%~dp0"" && python app.py"
+start "奇异点AI服务" /min cmd /k "cd /d ""%~dp0"" && python app.py"
 ping -n 4 127.0.0.1 >nul
 start "" http://127.0.0.1:8787
 exit

@@ -64,7 +64,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='短视频矩阵工具-奇异点AI实验室',
+    name='奇异点AI多维剪辑工具',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

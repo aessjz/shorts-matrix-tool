@@ -1,4 +1,4 @@
-# 数字人视频生成器 - 发布平台基类与公共工具
+# 奇异点AI多维剪辑工具 - 发布平台基类与公共工具
 """各平台发布器继承 PlatformPublisher 实现 check_login / publish。
 发布细节（选择器、流程、死路）沉淀自历次实战验证：
 - 抖音：标题必须 fill_input(placeholder*="填写作品标题")；话题区是 contenteditable div，输入 #标签串 自动识别；

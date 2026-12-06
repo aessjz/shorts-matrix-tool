@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""数字人视频生成器 - 主服务
+"""奇异点AI多维剪辑工具 - 主服务
 本地客户端：管理数字人形象 → 输入文案 → 阿里云百炼 TTS 语音合成 → 万相 wan2.5 图生视频（声画同步对口型）→ 下载视频到本地。
 """
 import hashlib
@@ -62,7 +62,7 @@ except Exception:
 
 BASE_DIR = cfgmod.BASE_DIR
 DESKTOP_MODE = bool(getattr(sys, "frozen", False)) or os.environ.get("DVR_DESKTOP") == "1"
-WINDOW_TITLE = "短视频矩阵工具-奇异点AI实验室"
+WINDOW_TITLE = "奇异点AI多维剪辑工具"
 
 app = Flask(__name__,
             static_folder=os.path.join(BASE_DIR, "static"),
@@ -3649,7 +3649,7 @@ def main():
         _run_desktop(port)
         return
     print("=" * 56)
-    print("  短视频矩阵工具-奇异点AI实验室")
+    print("  奇异点AI多维剪辑工具")
     print(f"  服务地址: http://127.0.0.1:{port}")
     print("  首次使用：在「设置」页填写 API Key；无 Key 可开启模拟模式体验流程")
     print("=" * 56)

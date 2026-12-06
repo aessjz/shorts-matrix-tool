@@ -84,8 +84,8 @@ python app.py
 ## 五、打包成 exe
 
 ```bash
-python -m PyInstaller --noconfirm 数字人视频生成器.spec
-# 产物：dist/短视频矩阵工具-奇异点AI实验室.exe
+python -m PyInstaller --noconfirm 奇异点AI多维剪辑工具.spec
+# 产物：dist/奇异点AI多维剪辑工具.exe
 ```
 
 授权码生成器：
