@@ -6,7 +6,7 @@
 ![平台](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![协议](https://img.shields.io/badge/license-MIT-green)
 
-[![下载完整版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E5%AE%8C%E6%95%B4%E7%89%88%20907MB-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/ShortsMatrixTool-1.6.86-Portable.zip)
+[![下载安装版 exe](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E5%AE%89%E8%A3%85%E7%89%88%20exe%20905MB-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe)
 
 ---
 
@@ -23,12 +23,13 @@
 
 ## 二、下载最新版
 
-**👉 [点击直接下载完整便携包（907 MB）](https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/ShortsMatrixTool-1.6.86-Portable.zip)**
+**👉 [点这里直接下载安装程序（905 MB，exe）](https://github.com/aessjz/shorts-matrix-tool/releases/download/v1.6.86/SingularityAIClipTool-1.6.86-Setup.exe)**
 
-这一个包就是完整版：Python 运行时、ffmpeg / ffprobe、字幕识别模型、声音克隆模型全部内含，解压双击 `ShortsMatrixTool.exe` 即可完整运行，不需要另外安装任何环境或插件。
+下载的是一个 exe，双击 → 选个目录 → 点「解压」→ 自动启动软件。**不用装 Python、不用装 ffmpeg、不用配置任何环境**：视频合成引擎（ffmpeg / ffprobe）、字幕识别模型、声音克隆模型已经全部打包在里面。
 
-- **推荐下载完整便携包** `ShortsMatrixTool-1.6.86-Portable.zip`（907 MB）：解压即用，已内置 Python 运行时、ffmpeg / ffprobe、字幕识别与声音克隆模型，不需要另装任何环境
-- 只想更新程序本体可用 `ShortsMatrixTool-1.6.86-Setup.exe`（504 MB），但必须自备 ffmpeg 与 `models/` 才能合成视频、做声音克隆
+- **安装版（推荐）** `SingularityAIClipTool-1.6.86-Setup.exe`（905 MB）：一个 exe 搞定，双击解压即用
+- **便携版** `ShortsMatrixTool-1.6.86-Portable.zip`（907 MB）：免安装，适合放 U 盘或换机携带，内容与安装版完全相同
+- 默认解压到 `%LOCALAPPDATA%\SingularityAIClipTool`（即 `C:\Users\你的用户名\AppData\Local\...`），可以自己改，但不要选 `C:\Program Files` 这类需要管理员权限的目录
 - 首次启动会在程序目录自动生成 `data/`、`static/` 等运行目录
 - 系统要求：Windows 10 / 11 64 位，建议 8GB 内存、5GB 可用空间；Win11 与较新的 Win10 自带 WebView2
 
