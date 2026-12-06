@@ -2,7 +2,7 @@
 
 > Windows 桌面端批量短视频生产工具：多维混剪、数字人、字幕、封面、多平台批量发布，一套流程把「出片 → 发布」跑完。
 
-![版本](https://img.shields.io/badge/version-1.6.85-blue)
+![版本](https://img.shields.io/badge/version-1.6.86-blue)
 ![平台](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![协议](https://img.shields.io/badge/license-MIT-green)
 
@@ -12,7 +12,8 @@
 
 **点击下载：[最新版安装包（Releases）](../../releases/latest)**
 
-- 直接下载 `短视频矩阵工具-奇异点AI实验室.exe`，双击即可运行，无需安装 Python
+- 附件名 `ShortsMatrixTool-1.6.86-Setup.exe`（504 MB），下载后双击即可运行，无需安装 Python
+- SHA256：`2E7625C32487A6C850C7F52C5686C9FE5C2D563103FF19FE1578E370028BD06A`
 - 首次启动会在程序目录自动生成 `data/`、`static/` 等运行目录
 - 系统要求：Windows 10 / 11 64 位，建议 8GB 以上内存
 

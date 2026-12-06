@@ -1,7 +1,7 @@
 # 短视频矩阵工具 1.6.86
 
 ## 下载
-- `短视频矩阵工具-奇异点AI实验室.exe`（约 504 MB，Windows 10/11 64 位）
+- `ShortsMatrixTool-1.6.86-Setup.exe`（504 MB，Windows 10/11 64 位）
 - SHA256：`2E7625C32487A6C850C7F52C5686C9FE5C2D563103FF19FE1578E370028BD06A`
 
 ## 本次更新
