@@ -1,0 +1,6 @@
+flask>=3.0
+requests>=2.31
+qrcode[pil]>=7.4
+waitress>=3.0
+gunicorn>=22.0
+cryptography>=42.0

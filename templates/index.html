@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短视频矩阵工具-奇异点AI实验室</title>
+<link rel="stylesheet" href="/static/css/style.css?v=20261206plans5">
+</head>
+<body class="temp-sub-hide">
+
+<!-- SVG 图标库 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="M16 10.5l5-3.2v9.4l-5-3.2"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34h.01a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87v.01a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.55 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M10 4a6 6 0 00-6 6v6a4 4 0 004 4h8a4 4 0 004-4v-6a6 6 0 00-6-6z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2.5 2.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L20 19M8.5 16L20 5M9.5 9.5l3 3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-8-7 18-2.5-7z"/><path d="M11.5 14L21 3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V6M16 20v-9M22 20H2"/><path d="M20 4l-6 5-4-3-6 5"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- ===== 侧边栏 ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg><use href="#i-bolt"/></svg></div>
+      <div class="brand-text">
+        <h1>奇异点 <em>AI</em> 实验室</h1>
+        <p>SINGULARITY AI LAB</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="mix"><svg><use href="#i-scissors"/></svg><span>超级视频混剪</span><i class="nav-tag">PRO</i></button>
+      <button class="nav-item" data-tab="library"><svg><use href="#i-library"/></svg><span>视频库</span></button>
+      <button class="nav-item" data-tab="voices"><svg><use href="#i-mic"/></svg><span>音色库</span></button>
+      <button class="nav-item" data-tab="publish"><svg><use href="#i-send"/></svg><span>发布</span></button>
+      <button class="nav-item hidden" data-tab="avatars" data-feature="digital-human"><svg><use href="#i-user"/></svg><span>数字人形象管理</span></button>
+      <button class="nav-item hidden" data-tab="create" data-feature="digital-human"><svg><use href="#i-video"/></svg><span>数字人生成视频</span></button>
+      <button class="nav-item" data-tab="settings"><svg><use href="#i-gear"/></svg><span>设置</span></button>
+      <button class="nav-item" data-tab="feedback" id="navFeedback" style="display:none"><svg><use href="#i-send"/></svg><span>用户建议</span></button>
+      <button class="nav-item" data-tab="orders" id="navOrders" style="display:none"><svg><use href="#i-library"/></svg><span>订单管理</span></button>
+<button class="nav-item" data-tab="dashboard" id="navDashboard" style="display:none"><svg><use href="#i-chart"/></svg><span>数据看板</span></button>
+      <button class="nav-item" data-tab="admin" id="navAdmin" style="display:none"><svg><use href="#i-key"/></svg><span>管理员设置</span></button>
+    </nav>
+    <div class="side-feedback">
+      <div class="side-feedback-title">建议 / 需求</div>
+      <textarea id="sideFeedbackText" rows="3" maxlength="300" placeholder="有任何建议或功能需求，都可以在这里直接发送，我们会全力优化。"></textarea>
+      <div class="side-feedback-row">
+        <span id="sideFeedbackTip">感谢你的反馈</span>
+        <button id="sideFeedbackSend" type="button">发送</button>
+      </div>
+    </div>
+    <div class="side-campaign" id="sideCampaign" role="button" tabindex="0" onclick="document.getElementById('sideLicBtn').click()">
+      <div class="side-campaign-top"><b>🔥 限时活动 · 仅此一轮</b><span>限时</span></div>
+      <div class="side-campaign-price"><strong>399</strong><i>元 / 年 起</i></div>
+      <div class="side-campaign-cta">立即开通 →</div>
+    </div>
+    <div class="side-license" id="sideLicenseCard" role="button" tabindex="0">
+      <div class="side-license-top">
+        <span class="side-license-badge" id="sideLicBadge">免费版</span>
+        <span class="side-license-plan" id="sideLicPlan"></span>
+        <span class="side-license-days" id="sideLicDays">长期可用</span>
+      </div>
+      <div class="side-license-text" id="sideLicText">1 台电脑 · 不含声音克隆</div>
+      <button class="side-license-btn" id="sideLicBtn" type="button">升级进阶版</button>
+    </div>
+  </aside>
+
+  <!-- ===== 主区域 ===== -->
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h2 id="pageTitle">超级视频混剪</h2>
+        <p id="pageSub">多维度混剪，批量出片</p>
+      </div>
+      <div class="pills">
+        <div class="pill admin-only" id="pillKey"><span class="pill-dot red"></span>API Key 未配置</div>
+        <div class="pill admin-only" id="pillMode"><span class="pill-dot amber"></span>模拟模式</div>
+        <div class="pill ghost admin-only" data-feature="digital-human">形象 <b id="pillCount">0</b>/<span id="pillLimit">10</span></div>
+        <button class="upd-btn" id="btnCheckUpdate" title="检查软件更新（有新版会亮起提示点）">
+          <svg><use href="#i-refresh"/></svg><span>检查更新</span>
+          <i class="upd-dot hidden" id="updDot"></i>
+        </button>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner hidden">
+      <svg><use href="#i-alert"/></svg>
+      <span><b>模拟模式已开启</b>：视频将走本地模拟流程（不调用阿里云 API、不产生费用），用于在填写 API Key 前体验完整操作。</span>
+    </div>
+
+    <!-- ===== 形象管理 ===== -->
+    <section id="tab-avatars" class="tab hidden" data-feature="digital-human">
+      <div class="tab-head">
+        <button class="btn primary" id="btnNewAvatar"><svg><use href="#i-plus"/></svg>新建形象</button>
+      </div>
+      <div id="avatarGrid" class="avatar-grid"></div>
+    </section>
+
+    <!-- ===== 生成视频 ===== -->
+    <section id="tab-create" class="tab hidden" data-feature="digital-human">
+      <div class="create-layout">
+        <div class="panel picker-panel">
+          <div class="panel-title">① 选择形象</div>
+          <div id="avatarPicker" class="avatar-picker"></div>
+          <div class="picker-empty hidden" id="pickerEmpty">
+            <p>还没有形象，请先到「形象管理」创建。</p>
+            <button class="btn secondary" data-go="avatars">去创建形象</button>
+          </div>
+        </div>
+        <div class="panel form-panel">
+          <div class="panel-title">② 配置音频与参数</div>
+          <div class="audio-modes">
+            <button class="mode-card active" data-mode="audio" id="modeAudio">
+              <span class="mode-ic"><svg><use href="#i-clip"/></svg></span>
+              <span class="mode-tx"><b>上传音频驱动</b><small>直接用你的录音 / 音频文件驱动对口型</small></span>
+            </button>
+            <button class="mode-card" data-mode="tts" id="modeTts">
+              <span class="mode-ic"><svg><use href="#i-mic"/></svg></span>
+              <span class="mode-tx"><b>文案合成语音</b><small>输入文案 → TTS 语音合成 → 驱动数字人</small></span>
+            </button>
+          </div>
+
+          <div id="ttsPanel" class="hidden">
+            <label class="lbl">文案内容</label>
+            <textarea id="createText" class="textarea" rows="6" maxlength="2000" placeholder="输入要让人物朗读的文案，例如：大家好，欢迎来到破点学院，今天我们一起聊聊如何应对焦虑……"></textarea>
+            <div class="hint-row">
+              <span id="charCount">0 字</span>
+              <span id="estHint">预计朗读约 0 秒</span>
+            </div>
+          </div>
+
+          <div id="audioPanel">
+            <label class="lbl">上传音频文件 <span class="opt">推荐 wav / mp3 / m4a</span></label>
+            <div class="drop audio-drop" id="audioDrop">
+              <svg><use href="#i-upload"/></svg>
+              <p id="audioDropText">点击或拖拽音频到这里（≤ 50MB）</p>
+              <input type="file" id="audioFile" accept=".wav,.mp3,.m4a" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.amr,.pcm" hidden>
+            </div>
+            <div class="field">
+              <label class="lbl">音频公网 URL <span class="opt">真实模式可选</span></label>
+              <input id="audioUrlInput" class="input" placeholder="https://…（上传的本地音频真实模式会自动上传；也可直接粘贴阿里云 OSS 等公网地址）">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="lbl">音色</label>
+              <select id="voiceSelect" class="input"></select>
+            </div>
+            <div class="field">
+              <label class="lbl">视频时长</label>
+              <select id="durationSelect" class="input"></select>
+            </div>
+            <div class="field">
+              <label class="lbl">分辨率</label>
+              <select id="resolutionSelect" class="input">
+                <option value="480P">480P（经济）</option>
+                <option value="720P" selected>720P（推荐）</option>
+                <option value="1080P">1080P（高清）</option>
+              </select>
+            </div>
+            <div class="field chk-field">
+              <label class="lbl">&nbsp;</label>
+              <label class="chk"><input type="checkbox" id="subtitleSwitch" checked><span>视频字幕（按语义分句）</span></label>
+            </div>
+          </div>
+          <div class="alert-box warn" id="licenseHint" hidden>
+            <div class="alert-bar"></div>
+            <div class="alert-body">
+              <div class="alert-title" id="licenseHintTitle"></div>
+              <div class="alert-text" id="licenseHintText"></div>
+            </div>
+          </div>
+          <div class="alert-box error" id="sysErrHint" hidden>
+            <div class="alert-bar"></div>
+            <div class="alert-body">
+              <div class="alert-title" id="sysErrHintTitle"></div>
+              <div class="alert-text" id="sysErrHintText"></div>
+            </div>
+          </div>
+          <div class="hint-row warn" id="durationWarn"></div>
+          <button class="btn primary big" id="btnGenerate"><svg><use href="#i-spark"/></svg>生成数字人视频</button>
+        </div>
+      </div>
+
+      <!-- 生成进度与结果 -->
+      <div class="panel gen-result hidden" id="genResult">
+        <div class="panel-title">生成进度</div>
+        <div class="steps" id="steps">
+          <div class="step" data-s="1"><span class="step-num">1</span>语音合成</div>
+          <div class="step" data-s="2"><span class="step-num">2</span>提交视频任务</div>
+          <div class="step" data-s="3"><span class="step-num">3</span>视频生成</div>
+          <div class="step" data-s="4"><span class="step-num">4</span>下载完成</div>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="stage-text" id="stageText">排队中…</div>
+        <div id="genVideoBox" class="gen-video-box"></div>
+      </div>
+    </section>
+
+    <!-- ===== 音色库 ===== -->
+    <section id="tab-voices" class="tab">
+      <div class="tab-head">
+        <button class="btn primary" id="btnNewVoice"><svg><use href="#i-plus"/></svg>新建音色</button>
+        <span class="tab-head-note" id="voiceHeadNote">系统音色与专属音色都可直接使用，音色数量不限，不额外收费。</span>
+      </div>
+      <div class="panel voice-paid-tip hidden" id="voicePaidTip">
+        <div class="panel-title">声音克隆 · 进阶版功能</div>
+        <div class="help" style="margin:0;line-height:1.75">
+          免费版可以使用全部系统音色，但不能克隆自己的声音。<br>
+          升级到进阶版后：上传 10 秒录音即可克隆自己的音色，自定义音色不限数量，混剪与数字人可直接选用。
+        </div>
+        <button class="btn primary" id="btnVoiceUpgrade" type="button" style="margin-top:10px"><svg><use href="#i-bolt"/></svg>升级进阶版 399 元/年</button>
+      </div>
+      <div class="panel">
+        <div class="panel-title">我的音色 <span class="pill ghost">已保存 <b id="voiceCount">0</b>/<span id="voiceLimit">不限</span></span></div>
+        <div id="voiceGrid" class="voice-grid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">系统音色</div>
+        <div id="systemVoiceGrid" class="system-voice-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 混剪 ===== -->
+    <section id="tab-mix" class="tab active">
+      <div class="tab-head mix-head mix-head-b">
+        <div class="mix-b-copy">
+          <span class="mh-kicker">SUPER VIDEO MIX · 一站式混剪</span>
+          <h3>AI 超级视频混剪 比用大模型更划算</h3>
+          <p class="mh-tagline">多维度混剪，榨干每条素材的价值，流量矩阵才是生意的根本</p>
+          <div class="mix-b-steps">
+            <span class="mbs"><b>1</b>声音</span><i>→</i>
+            <span class="mbs"><b>2</b>画面</span><i>→</i>
+            <span class="mbs"><b>3</b>背景音乐</span><i>→</i>
+            <span class="mbs on"><b>4</b>封面</span><i>→</i>
+            <span class="mbs"><b>5</b>成片</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mix-flow-grid">
+        <!-- 1 声音 -->
+        <section class="panel mix-flow-card mix-flow-sound">
+          <div class="flow-card-head">
+            <div class="flow-num">1</div>
+            <div class="flow-title"><h4>声音</h4><p>先确定片长，三种来源选一种：上传音频、现场录制、或文案合成语音</p></div>
+            <span class="flow-flag">决定片长</span>
+          </div>
+          <div class="flow-card-body">
+<div class="audio-modes audio-modes-3">
+          <button class="mode-card active" data-mmode="audio" id="mixModeAudio">
+            <span class="mode-ic"><svg><use href="#i-clip"/></svg></span>
+            <span class="mode-tx"><b>上传音频驱动</b><small>直接用你的录音 / 音乐文件，成片长度与音频一致</small></span>
+          </button>
+          <button class="mode-card" data-mmode="rec" id="mixModeRec">
+            <span class="mode-ic"><svg><use href="#i-mic"/></svg></span>
+            <span class="mode-tx"><b>现场录制</b><small>点开始直接录麦克风，本地录音，不消耗任何额度</small></span>
+          </button>
+          <button class="mode-card" data-mmode="tts" id="mixModeTts">
+            <span class="mode-ic"><svg><use href="#i-spark"/></svg></span>
+            <span class="mode-tx"><b>文案合成语音</b><small>输入文案，选择音色，生成视频声音（如需使用自己的音色可先进入音色库进行克隆）</small></span>
+          </button>
+        </div>
+        <div id="mixTtsPanel" class="hidden">
+          <label class="lbl">文案来源</label>
+          <div class="seg-wrap" id="mixSrcSwitch">
+            <button class="seg-btn active" data-srcmode="self">自己写文案</button>
+            <button class="seg-btn" data-srcmode="link">爆款链接改写</button>
+          </div>
+
+          <div id="mixLinkPanel" class="hidden" style="margin-top:12px">
+            <div class="field-row">
+              <input id="mixLinkInput" class="input" placeholder="粘贴抖音 / 小红书 / B站 视频链接，例如 https://v.douyin.com/xxxx/" style="flex:1">
+              <button class="btn small secondary" id="mixLinkExtract" type="button">识别文案</button>
+            </div>
+            <div class="hint-row" style="justify-content:flex-start;margin:6px 0 2px">
+              <span id="mixLinkStatus" class="help" style="margin:0;padding:0">支持抖音 / 小红书 / B站：整段语音转文字后出全文，视频号链接无法识别</span>
+            </div>
+
+            <div id="mixOriginBox" style="margin-top:10px">
+              <label class="lbl" style="display:flex;align-items:center;gap:8px">
+                原始文案（不可编辑，用于对照）
+                <span id="mixOriginChars" class="opt"></span>
+              </label>
+              <div id="mixOriginText" class="textarea" style="max-height:170px;overflow:auto;white-space:pre-wrap;background:#f7f9fc;cursor:default;color:#98a2b3">识别后这里显示原始文案</div>
+            </div>
+
+            <div class="field-row" style="margin-top:12px;flex-wrap:wrap;gap:10px">
+              <label class="lbl" style="width:auto">改写力度</label>
+              <select id="mixRewriteStrength" class="input" style="width:120px">
+                <option value="light">轻度（保结构）</option>
+                <option value="normal" selected>标准（推荐）</option>
+                <option value="deep">深度（大改）</option>
+              </select>
+              <label class="lbl" style="width:auto">行业</label>
+              <select id="mixIndustry" class="input" style="width:130px">
+                <option value="心理">心理</option>
+                <option value="教育">教育</option>
+                <option value="职场">职场</option>
+                <option value="情感">情感</option>
+                <option value="带货">带货</option>
+                <option value="科技">科技</option>
+                <option value="">通用</option>
+              </select>
+              <button class="btn small primary" id="mixRewriteBtn" type="button">重新改写</button>
+            </div>
+            <div class="hint-row">
+              <span id="mixRewriteMeta">改写稿会写入下方「改写后的文案」，可直接修改后生成</span>
+            </div>
+          </div>
+
+          <label class="lbl" id="mixTextLabel">文案内容</label>
+          <textarea id="mixText" class="textarea" rows="4" maxlength="2000" placeholder="输入混剪视频的文案，将合成为配音"></textarea>
+          <div class="hint-row">
+            <span id="mixCharCount">0 字</span>
+            <span id="mixEstHint">预计朗读约 0 秒</span>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label class="lbl">音色（系统音色 / 克隆音色）</label>
+            <select id="mixVoiceSelect" class="input"></select>
+          </div>
+        </div>
+        <div id="mixAudioPanel">
+          <label class="lbl">上传音频文件 <span class="opt">推荐 wav / mp3 / m4a</span></label>
+          <div class="drop audio-drop" id="mixAudioDrop">
+            <svg><use href="#i-upload"/></svg>
+            <p id="mixAudioDropText">点击或拖拽音频到这里（≤ 50MB）</p>
+            <input type="file" id="mixAudioFile" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.amr,.pcm" hidden>
+          </div>
+        </div>
+        <div id="mixRecPanel" class="hidden">
+          <label class="lbl">现场录制 <span class="opt">直接录电脑麦克风，本地录音，不消耗任何额度</span></label>
+          <div class="rec-box">
+            <button class="rec-btn" id="mixRecBtn" type="button"><span class="rec-dot"></span><span id="mixRecBtnTxt">开始录制</span></button>
+            <div class="rec-meta">
+              <b id="mixRecTime">00:00</b>
+              <span id="mixRecHint" class="rec-hint">点「开始录制」后直接说话，再点一次结束并自动上传</span>
+            </div>
+            <button class="btn small ghost" id="mixRecReset" type="button" disabled>清空重录</button>
+          </div>
+          <div class="rec-picked hidden" id="mixRecPicked">
+            <svg><use href="#i-check"/></svg>
+            <span id="mixRecPickedTxt">已录制</span>
+            <audio id="mixRecPlayer" controls style="height:28px;flex:1;min-width:180px"></audio>
+          </div>
+        </div>
+          </div>
+          <div class="flow-note"><b>为什么先配音？</b>声音决定视频总时长，后面的画面都按这个长度自动补满。</div>
+        </section>
+
+        <!-- 2 画面 -->
+        <section class="panel mix-flow-card mix-flow-picture">
+          <div class="flow-card-head">
+            <div class="flow-num violet">2</div>
+            <div class="flow-title"><h4>画面</h4><p>给声音配素材，开头抓人，后面自动补</p></div>
+            <span class="flow-flag violet">自动补满</span>
+          </div>
+          <div class="flow-card-body">
+<div class="seg-wrap" id="mixModeSeg">
+          <button class="seg-btn active" type="button" data-seg="lazy">懒人混剪 · 推荐</button>
+          <button class="seg-btn" type="button" data-seg="pro">高级混剪</button>
+        </div>
+
+        <!-- 懒人混剪 -->
+        <div id="mixLazy" class="mix-seg">
+          <div class="lazy-mix-grid">
+          <div class="mix-block">
+            <div class="mix-block-title">自定义视频开头</div>
+            <div class="mix-block-body">
+              <div class="help">第 1 段是钩子，一般用于人物出场，或最想看到的那个画面；日常可单独录制开头的视频作为素材。</div>
+              <div class="field-row">
+                <button class="btn small secondary" data-pick="headFile"><svg><use href="#i-folder"/></svg>浏览</button>
+              </div>
+              <div class="path-show hidden" id="lazyHeadShow"></div>
+            </div>
+          </div>
+          <div class="mix-block">
+            <div class="mix-block-title">视频中间和结尾（必填）</div>
+            <div class="mix-block-body">
+              <div class="help">从这里随机抽视频，每个片段随机截一段再拼接，直到铺满声音总长。文件夹里只有一个视频时，就从这一个视频里抽。</div>
+              <div class="field-row">
+                <button class="btn small secondary" data-pick="tailDir"><svg><use href="#i-folder"/></svg>选择素材文件夹</button>
+                <span class="path-show" id="tailDirShow">未选择</span>
+              </div>
+              <div class="field-row" id="lazySegRow" style="align-items:center;gap:12px;flex-wrap:nowrap">
+                <label class="lbl" style="width:auto;white-space:nowrap">每段时长</label>
+                <input type="range" id="lazySegRange" class="range" min="1" max="60" step="1" value="3" style="flex:1;min-width:120px">
+                <span class="seg-dur-val"><b id="lazySegVal">3</b> 秒</span>
+              </div>
+              <div class="lazy-opt-list">
+                <label class="chk"><input type="checkbox" id="lazyTailMirror"><span>视频片段随机左右镜像反转，提升去重概率</span></label>
+                <label class="chk"><input type="checkbox" id="lazyTailZoom"><span>视频片段随机放大微调（1%~10%），进一步去重</span></label>
+              </div>
+              <div class="help">多段拼接默认开启：系统按剩余时长自动决定段数，每段在设定时长内随机截取再顺序拼接。镜像与放大只作用于第 2 段及之后。</div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- 高级混剪 -->
+        <div id="mixPro" class="mix-seg hidden">
+          <div class="pro-intro">
+            <b>混剪规则：</b>整条视频由你设定的分镜数组成。每个分镜都可以选择固定的视频文件，或从文件夹中随机抽取视频，并单独设定该分镜时长。最终视频按第一个分镜到最后一个分镜的顺序拼接完成。
+          </div>
+          <div class="pro-count-bar">
+            <div class="pro-count-label">
+              <b>整条视频含多少个分镜</b>
+              <span>默认 3 个，最少 3 个，最多 20 个</span>
+            </div>
+            <div class="pro-count-ctrl">
+              <button type="button" class="pro-count-step" id="proCountMinus" aria-label="减少分镜数">−</button>
+              <input id="proGroupCount" type="number" min="3" max="20" step="1" value="3">
+              <button type="button" class="pro-count-step" id="proCountPlus" aria-label="增加分镜数">＋</button>
+            </div>
+          </div>
+          <div class="pro-fit-card" id="proFitCard">
+            <div class="pro-fit-top">
+              <span class="pro-fit-badge" id="proFitBadge">等待音频</span>
+              <b id="proFitTitle">还没生成或上传音频</b>
+            </div>
+            <div class="pro-time-grid">
+              <div><span>音频总长</span><b id="proAudioLen">--</b></div>
+              <div><span>分镜合计</span><b id="proSumLen">0 秒</b></div>
+              <div class="pro-time-diff"><span>差额</span><b id="proDiffLen">--</b></div>
+            </div>
+            <div class="pro-fit-msg" id="proFitMsg">先在上方输入文案或上传音频，系统会自动计算时长。</div>
+            <div class="pro-fit-actions">
+              <button type="button" class="btn small" id="proAvgFitBtn" disabled>平均时长</button>
+              <button type="button" class="btn small secondary" id="proEndFitBtn" disabled>末端对齐</button>
+            </div>
+            <div class="pro-fit-tip" id="proFitTip">平均：所有分镜重算；末端：先改最后一个分镜，不够再往前。</div>
+          </div>
+          <div id="proGroups"></div>
+          <div class="pro-tail-fx">
+            <div class="pro-tail-fx-head">
+              <b>进一步调整画面，让视频变化更丰富（提升去重率）</b>
+            </div>
+            <div class="lazy-opt-list">
+              <label class="chk"><input type="checkbox" id="proTailMirror"><span>随机镜像反转：第二个分镜起，每个分镜约 30% 概率左右翻转</span></label>
+              <label class="chk"><input type="checkbox" id="proTailZoom"><span>随机放大微调：第二个分镜起，每个分镜随机放大 1%~10%</span></label>
+            </div>
+            <div class="help">说明：以上两项只作用于第二个分镜及以后的分镜，第一个分镜始终保留标准状态，不镜像、不放大。</div>
+          </div>
+          <div class="help" style="margin-top:8px">每个分镜 1~120 秒；固定视频或抽取的视频不足设定时长时，会自动循环补足。</div>
+        </div>
+
+        <!-- 素材原声：两种混剪模式共用，默认屏蔽 -->
+        <div class="field mix-origin-audio" style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(120,140,170,.28)">
+          <label class="chk"><input type="checkbox" id="mixMuteOriginal" checked><span>屏蔽视频素材原声（默认开启）</span></label>
+          <div class="help" style="margin-top:6px">默认屏蔽视频素材声音，以保证上传音频。取消勾选＝全部保留原声；只想让某几个分镜保留时，保持此项勾选，再到<i>高级混剪</i>逐个分镜勾选「保留素材原声」。</div>
+        </div>
+
+        <!-- 差值提醒 -->
+        <div class="alert-box warn" id="mixDiffHint" hidden>
+          <div class="alert-bar"></div>
+          <div class="alert-body">
+            <div class="alert-title" id="mixDiffTitle"></div>
+            <div class="alert-text" id="mixDiffText"></div>
+          </div>
+        </div>
+          </div>
+          <div class="flow-note"><b>懒人 / 高级的区别：</b>懒人按音频自动补满、随机抽素材；高级由你给每个分镜指定文件夹、时长和镜像。</div>
+        </section>
+
+        <!-- 3 背景音乐（公用，两种混剪都可用） -->
+        <section class="panel mix-flow-card mix-flow-bgm" id="mixBgmSection">
+          <div class="flow-card-head">
+            <div class="flow-num teal">3</div>
+            <div class="flow-title"><h4>背景音乐</h4><p>想省事就让系统按行业+风格自动配，想精确就从曲库里自己挑</p></div>
+            <span class="flow-flag teal">默认开启</span>
+          </div>
+          <div class="flow-card-body">
+            <div class="bgm-switch-row">
+              <label class="chk"><input type="checkbox" id="mixBgmEnable" checked><span>启用背景音乐</span></label>
+              <span class="help" style="margin:0">关闭后成片只有配音，不带任何背景音乐</span>
+            </div>
+
+            <div class="seg-wrap" id="mixBgmSeg">
+              <button class="seg-btn active" type="button" data-bgmmode="auto">智能选择背景音乐</button>
+              <button class="seg-btn" type="button" data-bgmmode="custom">自定义背景音乐</button>
+            </div>
+
+            <!-- 智能匹配：只按行业抽，不展示具体曲目 -->
+            <div id="mixBgmAutoPanel">
+              <div class="field-row bgm-pick-row">
+                <label class="lbl" style="width:auto">行业</label>
+                <select id="bgmIndustry" class="input" style="width:160px">
+                  <option value="餐饮" selected>餐饮</option>
+                  <option value="教培">教培</option>
+                  <option value="带货">带货</option>
+                  <option value="情感">情感（含心理）</option>
+                  <option value="科技">科技</option>
+                  <option value="美妆">美妆</option>
+                  <option value="母婴">母婴</option>
+                  <option value="健身">健身</option>
+                  <option value="家居">家居</option>
+                  <option value="旅拍">旅拍</option>
+                  <option value="汽车">汽车</option>
+                  <option value="职场">职场</option>
+                  <option value="医疗">医疗</option>
+                  <option value="通用">通用</option>
+                </select>
+              </div>
+              <div class="bgm-mood-tip" id="bgmMoodTip">轻快吉他 + 轻打击，烟火气，适合探店与出餐快剪</div>
+            </div>
+
+            <!-- 自定义 -->
+            <div id="mixBgmCustomPanel" class="hidden">
+              <div class="bgm-row">
+                <select id="mixBgmSel" class="input bgm-sel">
+                  <option value="">请选择曲目（不选则不配乐）</option>
+                </select>
+                <button type="button" class="btn small ghost bgm-playbtn" id="mixBgmPlay" disabled><svg><use href="#i-play"/></svg><span id="mixBgmPlayTxt">播放</span></button>
+                <input type="range" id="mixBgmProg" class="range bgm-prog" min="0" max="100" value="0" disabled>
+                <span id="mixBgmTime" class="bgm-vol-txt">0:00</span>
+              </div>
+              <div class="hint-row" id="mixBgmHint">内置 <span id="mixBgmCount2">0</span> 首可商用曲目 · 可把音乐放入软件目录 static/bgm/ 扩展</div>
+              <div class="bgm-vol-block">
+                <div class="bgm-vol-head"><label class="lbl" for="mixBgmVol">背景音量</label><span class="opt">标准 20%，不抢人声</span><b id="mixBgmVolVal">20%</b></div>
+                <div class="bgm-vol-row">
+                  <input type="range" id="mixBgmVol" class="range" min="5" max="100" step="1" value="20">
+                  <span class="bgm-vol-edge">5%</span><span class="bgm-vol-edge">100%</span>
+                </div>
+                <div class="bgm-vol-scale"><span>更轻</span><span>标准 20%</span><span>更强</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 封面编辑器（完整功能保留） -->
+      <div class="panel mix-cover-panel" id="mixCoverFullPanel">
+        <div class="flow-card-head mix-cover-head">
+          <div class="flow-num amber">4</div>
+          <div class="flow-title"><h4>封面设计</h4><p>先定画幅，再定封面；整行宽幅，9:16 与 16:9 都能编辑</p></div>
+          <span class="flow-flag amber">生成前必做</span>
+        </div>
+        <!-- 成片比例：置顶醒目，选择后同步限定可用的封面模板 -->
+        <div class="mix-ratio-bar" id="mixRatioBar">
+          <div class="mix-ratio-head">
+            <b>成片比例</b>
+            <span>手机拍的竖屏素材选 9:16；横屏素材选 16:9。</span>
+          </div>
+          <div class="mix-ratio-btns">
+            <button class="ratio-btn active" type="button" data-ratio="9:16">
+              <span class="ratio-btn-ic ratio-ic-916"></span>
+              <span class="ratio-btn-tx"><b>9:16</b><small>竖屏 · 抖音/小红书</small></span>
+            </button>
+            <button class="ratio-btn" type="button" data-ratio="16:9">
+              <span class="ratio-btn-ic ratio-ic-169"></span>
+              <span class="ratio-btn-tx"><b>16:9</b><small>横屏 · 视频号/B站</small></span>
+            </button>
+          </div>
+        </div>
+        <div class="cover-mode-strip">
+          <span class="flow-subhead">封面方式</span>
+          <div class="field-row" style="gap:18px;margin:0">
+            <label class="chk"><input type="radio" name="mixCoverMode" value="generate" checked><span>生成封面</span></label>
+            <label class="chk"><input type="radio" name="mixCoverMode" value="upload"><span>上传封面图片</span></label>
+          </div>
+          <span class="help" style="margin:0">生成封面：挑模板或从视频里选一帧；上传封面：所有成片共用这张图</span>
+        </div>
+<div id="mixCoverBox" class="hidden" style="margin-top:10px">
+          <div class="cover-editor">
+            <!-- 左：B站式 竖排选项卡 + 面板 -->
+            <div class="ce-lib">
+              <div class="ce-vtab">
+                <button class="ce-vtab-btn active" data-tab="template">封面</button>
+                <button class="ce-vtab-btn" data-tab="custom">自定义封面</button>
+              </div>
+              <div class="ce-lib-main">
+                <div class="ce-panel ce-panel-custom hidden">
+                  <div class="ce-lib-head" style="margin-bottom:8px">自定义封面</div>
+                  <div id="mixCustomGrid" class="cover-grid ce-grid"></div>
+                  <div class="ce-empty-mini" id="mixCustomEmpty">
+                    还没有自定义封面。在右侧做一版封面后点「保存封面」，就会出现在这里，随时一键套用。
+                  </div>
+                  <div class="ce-lib-head" style="margin-top:8px">共 <span id="mixCustomCount">0</span> 张自定义封面</div>
+                </div>
+                <div class="ce-panel ce-panel-template">
+                  <div class="ce-cats" id="mixCoverCats">
+                    <button class="ce-cat active" data-cat="懒人封面">懒人封面</button>
+                    <button class="ce-cat" data-cat="饮食">餐饮</button>
+                    <button class="ce-cat" data-cat="情感">情感</button>
+                    <button class="ce-cat" data-cat="知识">知识</button>
+                    <button class="ce-cat" data-cat="科技">科技</button>
+                    <button class="ce-cat" data-cat="vlog">vlog</button>
+                  </div>
+                  <div id="mixCoverGrid" class="cover-grid ce-grid"></div>
+                </div>
+                <div class="ce-panel ce-panel-bg hidden">
+                  <div class="ce-lib-head" style="margin-bottom:8px">干净底图库 <span class="opt">只换底图，不动文字/标签/装饰</span></div>
+                  <div class="ce-cats" id="mixBgCats">
+                    <button class="ce-cat active" data-cat="all">全部</button>
+                    <button class="ce-cat" data-cat="科技">科技</button>
+                    <button class="ce-cat" data-cat="饮食">饮食</button>
+                    <button class="ce-cat" data-cat="知识">知识</button>
+                    <button class="ce-cat" data-cat="情感">情感</button>
+                    <button class="ce-cat" data-cat="vlog">vlog</button>
+                  </div>
+                  <div id="mixBgGrid" class="cover-grid ce-grid"></div>
+                  <button class="btn ghost sm" id="mixBgUpload" style="margin-top:10px">＋ 上传自定义底图</button>
+                  <div class="ce-bgctl">
+                    <label>缩放 <input type="range" id="mixBgZoom" min="1" max="2" step="0.01" value="1"><span id="mixBgZoomVal">1.00×</span></label>
+                    <label>左右 <input type="range" id="mixBgX" min="-0.5" max="0.5" step="0.01" value="0"><span id="mixBgXVal">0</span></label>
+                    <label>上下 <input type="range" id="mixBgY" min="-0.5" max="0.5" step="0.01" value="0"><span id="mixBgYVal">0</span></label>
+                    <label>明暗 <input type="range" id="mixBgBright" min="0.3" max="1.4" step="0.01" value="1"><span id="mixBgBrightVal">1.00</span></label>
+                    <button class="btn ghost sm" id="mixBgReset" type="button">重置</button>
+                  </div>
+                  <div class="help" style="margin-top:8px">底图来源：真实素材底图 / 你上传的图片。点一张即可替换当前底图，文字层和标签层不会丢；缩放/偏移/明暗只影响底图。</div>
+                </div>
+                <div class="ce-panel ce-panel-text hidden">
+                  <label class="lbl">主标题 <span class="opt">模板文字层，点模板自动带出</span></label>
+                  <input id="mixCoverTitle" class="input" placeholder="例如：10秒看懂人性" maxlength="30">
+                  <label class="lbl">副标题 <span class="opt">可选，模板自带预设词可改</span></label>
+                  <input id="mixCoverSubtitle2" class="input" placeholder="例如：认知升级" maxlength="20">
+                  <label class="lbl">英文小字 <span class="opt">留空使用模板装饰字</span></label>
+                  <input id="mixCoverSubtitle" class="input" placeholder="例如：KNOWLEDGE HUB" maxlength="40">
+                  <div class="help" style="margin-top:8px">主标题/副标题/英文三层文字，字体与配色随所选模板自动匹配。<br>字体 / 字号 / 颜色 / 描边 / 加粗在右侧预览区顶部工具条调整，改完实时显示在封面上。</div>
+                </div>
+                <div class="ce-panel ce-panel-layers hidden">
+                  <div class="ce-lib-head" style="margin-bottom:8px">图层 <span class="opt">点选后可改字、移动、删除</span></div>
+                  <div class="ce-layer-add">
+                    <button class="btn small secondary" id="mixAddTextLayerBtn" type="button">＋ 文字</button>
+                    <button class="btn small secondary" id="mixAddTagLayerBtn" type="button">＋ 标签</button>
+                    <button class="btn small secondary" id="mixAddLineLayerBtn" type="button">＋ 线条</button>
+                    <button class="btn small secondary" id="mixAddRectLayerBtn" type="button">＋ 色块</button>
+                  </div>
+                  <div class="ce-layer-add" style="margin-top:-2px">
+                    <button class="btn small secondary" id="mixLayerDup" type="button">复制图层</button>
+                    <button class="btn small secondary" id="mixLayerUp" type="button">上移一层</button>
+                    <button class="btn small secondary" id="mixLayerDown" type="button">下移一层</button>
+                  </div>
+                  <div class="ce-bgctl" style="margin:4px 0 8px">
+                    <label>大小 <input type="range" id="mixLayerScale" min="50" max="200" step="1" value="100"><span id="mixLayerScaleVal">100%</span></label>
+                  </div>
+                  <div id="mixLayerList" class="ce-layer-list"><span class="help">当前模板没有分层图层；选一个「分层模板」后可逐层编辑。</span></div>
+                  <div class="help" style="margin-top:8px">标签、线条、色块都是独立图层；文字直接点画布修改，拖拽移动。</div>
+                </div>
+              </div>
+            </div>
+            <!-- 右：画布预览 + 选帧横条（比例由「成片比例」联动） -->
+            <div class="ce-canvas">
+              <div class="ce-stylebar" id="mixStyleBar">
+                <button class="btn small primary" id="mixAddText" title="在封面预览区添加一层可编辑文字">＋ 添加文字</button>
+                <label class="sb-lbl">字体</label>
+                <select id="mixFontFamily" class="input sb-sel">
+                  <option value="">自动</option>
+                  <option value="msyh">微软雅黑</option>
+                  <option value="msyhbd">微软雅黑 粗</option>
+                  <option value="simhei">黑体</option>
+                  <option value="simsun">宋体</option>
+                  <option value="simkai">楷体</option>
+                  <option value="arialbd">Arial Black</option>
+                </select>
+                <label class="sb-lbl">字号</label>
+                <select id="mixFontSize" class="input sb-sel">
+                  <option value="">自动</option>
+                  <option value="0.07">偏小</option>
+                  <option value="0.10">标准</option>
+                  <option value="0.14">偏大</option>
+                  <option value="0.20">超大</option>
+                  <option value="0.28">特大</option>
+                </select>
+                <label class="sb-lbl">颜色</label>
+                <input id="mixFontColor" type="color" value="#ffd166" style="width:44px;height:30px;padding:1px 2px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)" title="直接点击取色，立即应用到当前文字层">
+                <label class="sb-lbl">描边</label>
+                <select id="mixFontStroke" class="input sb-sel">
+                  <option value="">自动</option>
+                  <option value="0">无</option>
+                  <option value="0.008">细</option>
+                  <option value="0.015">中</option>
+                  <option value="0.025">粗</option>
+                </select>
+                <label class="chk sb-chk" style="white-space:nowrap"><input type="checkbox" id="mixFontBold" checked><span>加粗</span></label>
+                <div class="sb-sub-group">
+                  <label class="chk sb-chk" style="white-space:nowrap" title="勾选后成片自动烧录字幕，字幕位置与样式在下方画布直接拖动调整"><input type="checkbox" id="mixSubtitleSwitch" checked><span>字幕</span></label>
+                  <span class="sb-sub-lab" title="选择行业词库更精准识别字幕">专业词库</span>
+                  <select id="mixSubtitleIndustry" class="input sb-sel" aria-label="专业词库：选择行业词库更精准识别字幕">
+                    <option value="general">通用</option>
+                    <option value="psychology">心理学</option>
+                    <option value="restaurant">餐饮</option>
+                    <option value="decoration">装修</option>
+                    <option value="education">教育</option>
+                    <option value="medical">医疗</option>
+                    <option value="legal">法律</option>
+                    <option value="finance">金融</option>
+                    <option value="manufacturing">制造</option>
+                    <option value="mother_baby">母婴</option>
+                    <option value="beauty">美妆</option>
+                    <option value="auto">汽车</option>
+                    <option value="realestate">房产</option>
+                  </select>
+                </div>
+                <button class="btn small primary" id="mixAddSticker" type="button" title="打开贴纸库，点一下即可加到封面，可拖动 / 缩放 / 旋转">＋ 添加贴纸</button>
+              </div>
+              <div class="ce-canvas-head">封面预览（操作模板文字层）</div>
+              <div id="mixCoverPreview" class="cover-preview">
+                <div class="ce-empty" id="mixCoverEmpty"><span class="ce-empty-big">封面编辑区域</span><span class="ce-empty-sub">选模板 / 加文字 / 加贴纸，实时出图</span></div>
+                <div id="mixCoverBgWrap">
+                  <img id="mixCoverPrevImg" class="hidden" alt="封面预览">
+                  <div class="ce-txt-layer ce-txt-title" data-role="title"></div>
+                  <div class="ce-txt-layer ce-txt-sub" data-role="sub"></div>
+                  <div class="ce-txt-layer ce-txt-eng" data-role="sub2"></div>
+                  <div class="ce-txt-layer ce-txt-subtitle hidden" data-role="subtitle">这是一行示例字幕，看清位置和样式</div>
+                  <div class="ce-stk-layer" id="mixCoverStkLayer"></div>
+                  <div id="mixLayerCanvas" class="ce-layer-canvas hidden"></div>
+                  <div class="ce-guide ce-guide-v hidden" id="mixGuideV"></div>
+                  <div class="ce-guide ce-guide-h hidden" id="mixGuideH"></div>
+                </div>
+                <div class="ce-loading hidden" id="mixCoverLoading"><span class="ce-loading-txt" id="mixCoverLoadingTxt">0%</span></div>
+              </div>
+              <div class="fp-bar-head">选择封面：从视频里拖动不同位置，挑一张合适的画面当封面（截图即封面）<span id="mixFrameInfo2" style="float:right;color:#7aa2f7;font-weight:600">0.0s / 0.0s</span></div>
+              <div id="mixFramesBig" class="ce-frames" style="display:flex;gap:6px;overflow-x:auto;padding:6px 2px;cursor:grab;user-select:none"><span class="help">尚未加载帧预览</span></div>
+              <div class="cover-save-bar">
+                <button class="btn primary cover-save-btn" id="mixCoverSaveBtn"><svg><use href="#i-check"/></svg>保存封面</button>
+                <span class="cover-save-tip">保存后会进入「自定义封面」，随时一键套用</span>
+              </div>
+              <div class="ce-tools">
+                <div class="field-row">
+                  <label class="chk"><input type="checkbox" id="mixCoverRandom"><span>封面图随机（关闭：所有成片共用这张设计封面；开启：每条成片随机从视频画面抽一帧当底图）</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="mixCoverUploadPanel" class="hidden" style="margin-top:10px">
+          <div class="field-row">
+            <button class="btn small secondary" data-pick="coverUploadPic"><svg><use href="#i-upload"/></svg>选择封面图片</button>
+            <span class="path-show" id="coverUploadPicShow">未选择</span>
+          </div>
+          <div id="mixCoverUploadPrev" class="cover-preview" style="margin-top:8px">
+            <div class="ce-empty" id="mixCoverUploadEmpty">← 选择图片后此处预览</div>
+            <img id="mixCoverUploadImg" class="hidden" alt="上传封面预览">
+          </div>
+          <div class="help" style="margin-top:6px">上传的图片直接作为成片封面（不套模板文字），所有成片共用这张图。</div>
+        </div>
+      </div>
+
+
+      <!-- 贴纸库弹窗（点「＋ 添加贴纸」打开） -->
+      <div id="stickerModal" class="sticker-modal hidden">
+        <div class="sticker-modal-box">
+          <div class="sticker-modal-head">
+            <div>
+              <b>添加贴纸</b>
+              <span class="opt">按分类挑，点一下加到封面；加完在预览区拖动 / 缩放 / 旋转</span>
+            </div>
+            <button class="sticker-close" id="stickerClose" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="sticker-cats" id="stickerCats"></div>
+          <div class="sticker-search-row">
+            <input id="stickerSearch" class="input" placeholder="搜索贴纸名称，例如 点赞 / 爱心 / 箭头 / 火焰">
+            <span class="opt" id="stickerCount">共 0 个</span>
+          </div>
+          <div class="sticker-body" id="stickerBody"></div>
+          <div class="sticker-modal-foot">
+            <span id="stickerTip">已添加 0 个贴纸</span>
+            <div class="field-row" style="gap:8px">
+              <button class="btn small ghost" id="stickerUndo" type="button">撤销最后一个</button>
+              <button class="btn small primary" id="stickerDone" type="button">完成</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <section class="panel mix-flow-card mix-flow-output mix-flow-genbar">
+        <div class="flow-card-head">
+          <div class="flow-num green">5</div>
+          <div class="flow-title"><h4>成片设置</h4><p>定数量、批量标题，然后开始生成</p></div>
+          <span class="flow-flag green">最后一步</span>
+        </div>
+        <div class="mix-genbar-row">
+          <div class="gen-settings">
+            <div class="field-row">
+              <label class="lbl" style="width:auto">生成数量</label>
+              <input id="mixCount" class="input" type="number" min="1" max="100" step="1" value="1" style="width:90px" oninput="this.value=this.value.replace(/[^0-9]/g,'')" onchange="this.value=Math.max(1,Math.min(100,parseInt(this.value)||1))">
+              <span class="help" style="margin:0;padding:0">1~100 条</span>
+            </div>
+            <div class="field-row">
+              <label class="lbl" style="width:auto">批量标题</label>
+              <input id="mixTitle" class="input" maxlength="30" placeholder="例如：2026 一起赚大钱" style="width:240px" oninput="this.value=this.value.slice(0,30)">
+              <span class="help" style="margin:0;padding:0">最多 30 字</span>
+            </div>
+            <div class="mix-title-note">批量视频标题会按「标题=日期_编号」命名；发布时自动删除等号及等号后的内容，只保留等号前的标题。</div>
+            <div class="field-row">
+              <label class="lbl" style="width:auto">输出分辨率</label>
+              <select id="mixResolution" class="input" style="width:150px">
+                <option value="720P" selected>720P（默认）</option>
+                <option value="480P">480P（省空间）</option>
+                <option value="1080P">1080P（高清）</option>
+              </select>
+            </div>
+          </div>
+          <div class="gen-action">
+            <button class="btn primary big mix-gen-btn" id="btnMixGenerate"><svg><use href="#i-scissors"/></svg>开始生成成片</button>
+            <div class="hint-row warn" id="mixGenHint"></div>
+          </div>
+        </div>
+        <div class="mix-save-row">
+          <div class="mix-save-head">
+            <label class="lbl" for="mixSaveDir">本次成片保存位置</label>
+            <span class="help hidden" id="mixSaveHint"></span>
+          </div>
+          <div class="mix-save-controls">
+            <input id="mixSaveDir" class="input" type="text" readonly placeholder="默认：视频库位置">
+            <button class="btn secondary" id="btnMixSaveBrowse" type="button"><svg><use href="#i-folder"/></svg>浏览文件夹</button>
+            <button class="btn ghost" id="btnMixSaveReset" type="button">恢复默认</button>
+          </div>
+          <div class="help mix-save-note">默认保存到视频库位置，也可以选择视频库目录下的子文件夹。只有保存在视频库目录内，才会出现在视频库；选择视频库外目录时，只保存文件，无法在视频库查看。</div>
+        </div>
+        <div id="mixProgress" class="gen-result hidden" style="margin-top:8px">
+          <div class="panel-title">混剪进度</div>
+          <div class="progress-track"><div class="progress-bar" id="mixProgressBar"></div></div>
+          <div class="stage-text" id="mixStageText">排队中…</div>
+        </div>
+</section>
+
+      <!-- 混剪任务 -->
+      <div class="panel form-panel" id="mixTasksPanel">
+        <div class="panel-title-row">
+          <div class="panel-title">混剪任务列表 <span class="opt" id="mixTaskCount"></span></div>
+          <button class="btn small ghost" id="mixTaskClearDone" type="button"><svg><use href="#i-trash"/></svg>清空已完成</button>
+        </div>
+        <div id="mixTaskList" class="mix-task-list">
+          <div class="mix-task-empty">暂无混剪任务。开始混剪后，任务进度会显示在这里（最多保留 15 条，最新在前）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视频库 ===== -->
+    <section id="tab-library" class="tab">
+      <div class="lib-head">
+        <div class="lib-root-row">
+          <div class="lib-root-main">
+            <span class="lib-root-label">视频库位置</span>
+            <span id="libRootPath" class="lib-root-path">读取中…</span>
+            <span id="libRootHint" class="lib-root-hint"></span>
+          </div>
+          <div class="lib-root-actions">
+            <button class="btn small secondary" id="libRootOpen" type="button"><svg><use href="#i-folder"/></svg>打开</button>
+            <button class="btn small ghost" id="libRootChange" type="button">更换</button>
+          </div>
+        </div>
+        <div class="lib-toolbar">
+          <div id="libBreadcrumb" class="lib-breadcrumb"></div>
+          <div class="lib-toolbar-actions">
+            <button class="btn small secondary" id="libNewFolder" type="button"><svg><use href="#i-plus"/></svg>新建文件夹</button>
+            <div id="libSelBar" class="lib-sel-bar hidden">
+              <span id="libSelInfo">已选 0 个</span>
+              <button class="btn primary" id="libPublishSel" type="button"><svg><use href="#i-send"/></svg>发布</button>
+              <button class="btn secondary danger" id="libDeleteSel" type="button"><svg><use href="#i-trash"/></svg>删除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="libFolderGrid" class="lib-folder-grid"></div>
+      <div id="videoGrid" class="video-grid"></div>
+    </section>
+
+    <!-- ===== 多平台发布 ===== -->
+    <section id="tab-publish" class="tab">
+      <div class="tab-head">
+        <span class="tab-head-note">发布：选择视频 + 勾选平台 → 排队自动发布（抖音 / 小红书 / B站 / 视频号 / 头条号）。首次使用需扫码登录一次，之后保持登录。</span>
+      </div>
+
+      <!-- ① 选择视频 -->
+      <div class="panel form-panel">
+        <div class="panel-title">① 选择要发布的视频（可多选，批量排队）</div>
+        <div class="pub-src-tabs">
+          <button class="pub-src-tab active" data-src="lib" type="button">从视频库选择</button>
+          <button class="pub-src-tab" data-src="local" type="button">选择本地文件</button>
+        </div>
+        <!-- 视频库来源 -->
+        <div id="pubLibPane" class="pub-src-pane">
+          <div class="pub-lib-toolbar">
+            <button class="btn secondary pub-mini-btn" id="pubSelAllPage" type="button">全选当前页</button>
+            <span class="pub-tip" id="pubLibSelInfo">已选 0 个</span>
+          </div>
+          <div id="pubLibCrumb" class="lib-breadcrumb"></div>
+          <div id="pubLibFolders" class="lib-folder-grid pub-lib-folders"></div>
+          <div id="pubVideoGrid" class="pub-video-grid pub-video-grid-sm"></div>
+          <div class="pub-pager" id="pubPager"></div>
+        </div>
+        <!-- 本地文件来源 -->
+        <div id="pubLocalPane" class="pub-src-pane hidden">
+          <input type="file" id="pubLocalFile" accept="video/*,.mp4,.mov,.avi,.mkv,.flv,.wmv,.webm,.m4v" multiple class="hidden">
+          <div class="btn-row">
+            <button class="btn secondary" id="pubLocalPick" type="button">浏览本地视频（可多选）</button>
+          </div>
+          <div class="pub-tip">支持 mp4 / mov / avi / mkv / flv / wmv / webm / m4v。选中的文件会复制到软件视频目录，可直接排队发布。</div>
+          <div id="pubLocalList" class="pub-local-list"></div>
+        </div>
+      </div>
+
+      <!-- ② 选择平台 -->
+      <div class="panel form-panel">
+        <div class="panel-title">② 选择发布平台（可多选） <span class="opt">右上角圆圈打勾=已选平台 · 已登录显示绿色文字与退出登录 · 未登录显示扫码登录</span></div>
+        <div class="pub-platform-row" id="pubPlatformRow"></div>
+        <div class="pub-tip">登录 / 换号都在软件内弹窗完成：点卡片上的「扫码登录」或「退出登录」，登录画面只在弹窗里显示，扫码成功后弹窗自动关闭。发布全程后台执行，不会出现桌面浏览器窗口。</div>
+      </div>
+
+      <!-- ③ 内容设置 -->
+      <div class="panel form-panel">
+        <div class="panel-title">③ 内容设置</div>
+        <div id="pubBatchTip" class="pub-batch-tip hidden">批量发布：标题自动使用视频名称；话题和标签统一添加，附加到每条视频。</div>
+        <!-- 单条模式：标题 -->
+        <div id="pubTitleField" class="field">
+          <label class="lbl">标题 <span class="opt">（5-30 字，可含 {name} 自动替换为视频名）</span></label>
+          <div class="input-row">
+            <input id="pubTitle" class="input" maxlength="60" placeholder="视频标题">
+            <span class="char-count" id="pubTitleCount">0/30</span>
+          </div>
+        </div>
+        <!-- 单条模式：简介 -->
+        <div id="pubDescField" class="field">
+          <label class="lbl">视频简介 <span class="opt">（0/1000）</span></label>
+          <textarea id="pubDesc" class="textarea" rows="3" maxlength="1000" placeholder="输入视频简介…"></textarea>
+          <div class="pub-hint">1. 抖音、快手、微视、微信视频号、皮皮虾以视频简介作为文字展示；</div>
+          <div class="pub-hint">2. 简介内可输入话题，单个话题以 "#" 号开头，以 "空格" 结束，目前抖音、快手、微信视频号、微博、小红书支持参与话题。</div>
+        </div>
+        <!-- 话题区 -->
+        <div class="field">
+          <label class="lbl">话题 <span class="opt" id="pubTopicOpt">（会加到视频描述结尾）</span></label>
+          <div class="input-row">
+            <input id="pubTopicInput" class="input" maxlength="30" placeholder="输入话题，回车或点添加">
+            <button class="btn secondary pub-add-btn" id="pubAddTopic" type="button">添加</button>
+          </div>
+          <div id="pubBatchTopicBox" class="hidden">
+            <div id="pubBatchTopicChips" class="pub-tag-chips"></div>
+          </div>
+          <div class="pub-common-title">常用话题 <span class="opt">点击添加</span></div>
+          <div class="pub-chip-row" id="pubCommonTopics"></div>
+        </div>
+        <!-- 标签区 -->
+        <div class="field">
+          <label class="lbl">标签 <span class="opt">（仅用于平台，不显示在描述中）</span></label>
+          <div class="input-row">
+            <input id="pubTagInput" class="input" maxlength="30" placeholder="输入标签，回车或点添加">
+            <button class="btn secondary pub-add-btn" id="pubAddTag" type="button">添加</button>
+            <span class="char-count" id="pubTagCount">0/9</span>
+          </div>
+          <div id="pubTagChips" class="pub-tag-chips"></div>
+          <div class="pub-common-title">常用标签 <span class="opt">点击添加</span></div>
+          <div class="pub-chip-row" id="pubCommonTags"></div>
+          <div class="pub-hint">标签 2~9 个；部分平台最多显示 5 个。</div>
+          <div class="pub-warn">企鹅、B站、网易、搜狗、大风：标签不能为空；企鹅至少 2 个，网易至少 3 个。</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="pubStartBtn">开始发布</button>
+          <button class="btn secondary" id="pubScheduleBtn" type="button">定时发布</button>
+        </div>
+        <div class="pub-sched-tip">定时任务需要软件保持打开、电脑不休眠；到点后自动进入发布队列。</div>
+      </div>
+
+      <!-- ④ 任务队列 -->
+      <div class="panel form-panel">
+        <div class="panel-title" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span>④ 发布任务队列 <span class="opt" id="pubTaskCount"></span></span>
+          <button class="btn secondary" id="pubClearBtn" type="button" style="flex:0 0 auto;">清理已完成</button>
+        </div>
+        <div id="pubTaskList" class="pub-task-list">
+          <div class="mix-task-empty">暂无发布任务。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 发布页：定时发布弹窗 -->
+    <div id="pubScheduleMask" class="pub-modal-mask hidden">
+      <div class="pub-modal pub-sched-modal">
+        <div class="pub-modal-head">
+          <div class="pub-modal-title">定时发布</div>
+          <button class="pub-modal-x" id="pubScheduleX" type="button" title="关闭" aria-label="关闭">×</button>
+        </div>
+        <div class="pub-sched-summary" id="pubSchedSummary"></div>
+        <div class="pub-sched-label">选择发布时间</div>
+        <div class="pub-sched-time-row">
+          <input id="pubSchedDate" class="input" type="date">
+          <input id="pubSchedTime" class="input" type="time">
+        </div>
+        <div class="pub-sched-quick">
+          <button type="button" data-min="10">10 分钟后</button>
+          <button type="button" data-min="30">30 分钟后</button>
+          <button type="button" data-min="60">1 小时后</button>
+        </div>
+        <div class="pub-sched-preview" id="pubSchedPreview">选择一个未来时间</div>
+        <div class="pub-sched-warn">定时任务只有在软件保持打开、电脑不休眠时才会正常运行。关闭软件后任务不会执行；重新打开时，已错过 3 分钟以上的任务会标记为“已错过定时”。</div>
+        <div class="pub-modal-btns">
+          <button class="btn secondary" id="pubScheduleCancel" type="button">取消</button>
+          <button class="btn primary" id="pubScheduleOk" type="button">创建定时任务</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 发布页：内置浏览器登录（软件内部画面，不弹桌面浏览器） -->
+    <div id="pubLoginMask" class="pub-modal-mask hidden">
+      <div class="pub-modal pub-login-modal">
+        <div class="pub-modal-head">
+          <div class="pub-modal-title" id="pubLoginTitle">扫码登录</div>
+          <button class="pub-modal-x" id="pubLoginX" type="button" title="关闭" aria-label="关闭">×</button>
+        </div>
+        <div class="pub-login-body">
+          <div class="pub-login-screen">
+            <img id="pubLoginImg" alt="登录页面" title="可直接在画面上点击、输入">
+            <div class="pub-login-loading" id="pubLoginLoading">正在加载登录页面…</div>
+          </div>
+          <div class="pub-tip" id="pubLoginTip">直接在画面上操作：点输入框后正常敲键盘即可输入手机号/验证码，页面里的按钮都能点。登录成功后窗口自动关闭。</div>
+        </div>
+        <div class="pub-modal-btns">
+          <button class="btn secondary" id="pubLoginCancel" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 软件订购 ===== -->
+    <section id="tab-subscribe" class="tab">
+      <div class="sub-hero">
+        <div class="sub-hero-ic"><svg><use href="#i-bolt"/></svg></div>
+        <div class="sub-hero-tx">
+          <h3>软件订购 <span>SUBSCRIPTION</span></h3>
+          <p>免费版 1 台电脑，核心生成不设期限；进阶版 399 元/年，解锁声音克隆、自定义音色与视频循环发布；企业版 1299 元/年，支持 6 台电脑。</p>
+        </div>
+        <div class="sub-hero-status" id="subHeroStatus">读取中…</div>
+      </div>
+
+      <div class="sub-campaign">
+        <div class="sub-campaign-flag">
+          <span>🔥</span>
+          <b>限时活动</b>
+          <small>活动期价格</small>
+        </div>
+        <div class="sub-campaign-body">
+          <h4>比使用 AI 大模型进行混剪，成本更低，流程更成熟。</h4>
+          <div class="sub-compare-wrap">
+            <table class="sub-compare">
+              <thead><tr><th>对比项</th><th>AI 大模型混剪</th><th>超级智能混剪 · 每天 100 条</th></tr></thead>
+              <tbody>
+                <tr><th>一年成本</th><td>上千元</td><td class="win">进阶版 399 元/年 · 1 台电脑</td></tr>
+                <tr><th>稳定性</th><td>自行创建流程，经常会遇到不稳定或 AI 幻觉的情况</td><td class="win">成熟混剪规则，可批量复用，且持续更新</td></tr>
+                <tr><th>后续投入</th><td>按量计费，越用越贵</td><td class="win">无限生成，越用越便宜，不消耗额外算力</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sub-campaign-prices">
+            <span><b>免费版</b> 0 元 · 1 台电脑 · 不含声音克隆、自定义音色</span>
+            <span><b>进阶版</b> 399 元/年 · 1 台电脑 · 声音克隆 + 自定义音色 + 视频循环发布</span>
+            <span><b>企业版</b> 1299 元/年 · 6 台电脑 · 功能同进阶版</span>
+          </div>
+        </div>
+        <div class="sub-campaign-side">
+          <span>限时</span>
+          <b>现活动价</b>
+          <small>只开这一轮</small>
+        </div>
+      </div>
+
+      <div class="sub-dealer hidden">
+        <div class="sub-dealer-flag">
+          <span>🤝</span>
+          <b>经销特权</b>
+          <small>分享即参与</small>
+        </div>
+        <div class="sub-dealer-body">
+          <h4>这是一个没有任何损失和风险的赚钱机会。</h4>
+          <p>分享软件给他人，对方首次订购和以后所有续订，你都能获得扣除税费后的 <strong>80%</strong>。越早参与，收益越大。</p>
+        </div>
+        <div class="sub-dealer-side">
+          <span>税后分润</span>
+          <b>80%</b>
+          <small>首次 + 续订</small>
+        </div>
+      </div>
+
+      <div class="sub-layout">
+        <div class="sub-main">
+          <div class="panel sub-current">
+            <div class="panel-title">当前授权状态 <span class="badge" id="subLicBadge">读取中…</span></div>
+            <div class="hint-row" id="subLicInfo"></div>
+            <div class="sub-tip" id="subServerTip">授权服务未配置</div>
+          </div>
+
+          <div class="sub-edition-row">
+            <span class="sub-edition-note">三档按需选择：<b>免费版</b>先把工具用起来，1 台电脑、不限时长，不含声音克隆、自定义音色与视频循环发布；<b>进阶版 399 元/年</b>解锁声音克隆、自定义音色与视频循环发布，1 台电脑；<b>企业版 1299 元/年</b>功能相同，支持 6 台电脑。续费在原到期日基础上顺延。</span>
+          </div>
+
+          <div id="subPlanGrid" class="sub-plan-grid">
+            <div class="sub-loading">正在读取套餐…</div>
+          </div>
+        </div>
+
+        <aside class="sub-order-panel">
+          <div class="panel">
+            <div class="panel-title">订单确认</div>
+            <div id="subOrderSummary" class="sub-summary">
+              <div class="sub-summary-empty">请选择左侧套餐</div>
+            </div>
+            <button class="btn primary big" id="subPayBtn" disabled>生成订单</button>
+            <div class="sub-pay-note" id="subPayNote">下单后联系客服 dajing182 获取授权码</div>
+          </div>
+
+          <div class="pay-modal hidden" id="subPayModal">
+            <div class="panel sub-pay-panel" id="subPayPanel">
+              <div class="panel-title">人工开通 <span class="badge trial" id="subPayStatus">待联系客服</span></div>
+              <div class="sub-qr-wrap">
+                <div class="sub-qr-notice" id="subQrNotice">
+                  <div class="sub-qr-title">暂未开通在线支付</div>
+                  <div class="sub-qr-line">可联系客服获取授权码</div>
+                  <div class="sub-qr-wx">dajing182</div>
+                </div>
+              </div>
+              <div class="sub-order-line">订单号 <b id="subOrderNo">—</b> <button class="btn small secondary" id="subCopyOrder" type="button">复制</button></div>
+              <div class="sub-order-line">应付金额 <b id="subAmount">—</b></div>
+              <div class="sub-pay-help" id="subPayHelp">付款后由客服为你开通授权，点「我已完成支付」可查状态</div>
+              <div class="row">
+                <button class="btn secondary" id="subRefreshPay" type="button"><svg><use href="#i-refresh"/></svg>我已完成支付</button>
+                <button class="btn secondary" id="subCancelPay" type="button">关闭</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel sub-activate-panel">
+            <div class="panel-title">已有授权码？</div>
+            <div class="sub-tip">购买后获得的授权码可在这里激活；免费版与进阶版各 1 台电脑，企业版 6 台。</div>
+            <div class="row" style="margin-top:10px">
+              <input id="subLicenseKey" class="input" placeholder="DGV-XXXX-XXXX-XXXX" autocomplete="off">
+              <button class="btn primary" id="subActivateBtn" type="button"><svg><use href="#i-key"/></svg>激活</button>
+            </div>
+            <div class="sub-tip" id="subActivateTip"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 设置 ===== -->
+    <section id="tab-settings" class="tab">
+      <div class="settings-grid">
+        <div class="panel">
+          <div class="panel-title">授权信息 <span id="licBadge" class="badge">读取中…</span></div>
+          <div class="alert-box error" id="licWarn" hidden>
+            <div class="alert-bar"></div>
+            <div class="alert-body">
+              <div class="alert-title">授权失败</div>
+              <div class="alert-text" id="licWarnText"></div>
+            </div>
+          </div>
+          <div class="hint-row" id="licInfo"></div>
+          <div class="field">
+            <label class="lbl">本机设备码 <span class="opt">授权时用于占用一个设备席位</span></label>
+            <div class="row">
+              <input id="licMachine" class="input" readonly placeholder="加载中…">
+              <button class="btn small secondary" id="btnCopyMachine"><svg><use href="#i-copy"/></svg>复制</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl">授权码 <span class="opt">免费版/进阶版 1 台 · 企业版 6 台</span></label>
+            <div class="row">
+              <input id="licKey" class="input" placeholder="DGV-XXXX-XXXX-XXXX" autocomplete="off">
+              <button class="btn small primary" id="btnActivateKey"><svg><use href="#i-key"/></svg>激活</button>
+            </div>
+            <div class="help">续费或新购后，把授权码填到这里；同一授权码可在设备额度内激活多台电脑。</div>
+          </div>
+          <div class="row" style="margin-top:4px">
+            <button class="btn primary" id="btnGoSubscribe"><svg><use href="#i-bolt"/></svg>打开软件订购</button>
+            <button class="btn secondary" id="btnSyncLicense"><svg><use href="#i-refresh"/></svg>同步授权状态</button>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <label class="lbl">授权客服微信 <span class="opt">需要人工协助时联系</span></label>
+            <div class="row">
+              <input id="licServiceWx" class="input" readonly value="dajing182">
+              <button class="btn small secondary" id="btnCopyServiceWx"><svg><use href="#i-copy"/></svg>复制</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">软件更新 <span class="badge" id="updVerBadge">v—</span></div>
+          <div class="field admin-only" id="updSrcField">
+            <label class="lbl">更新源（version.json 地址）<span class="opt">官方已内置可留空</span></label>
+            <input id="setUpdateUrl" class="input" placeholder="https://…/update/version.json">
+            <div class="help">客户端按这个地址比对版本号；留空则无法自动检查。版本清单由发布方维护，客户端只读取、不执行远端脚本。</div>
+          </div>
+          <div class="field chk-field">
+            <label class="chk"><input type="checkbox" id="setUpdateAuto" checked><span>启动时自动检查更新（有新版时顶部按钮亮黄点）</span></label>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <button class="btn small secondary" id="btnCheckUpdate2"><svg><use href="#i-refresh"/></svg>立即检查</button>
+            <span class="test-note" id="updNote"></span>
+          </div>
+          <div class="help" style="margin-top:8px">更新只替换程序本体与程序自带素材；你本地的视频库、音色、自定义封面、任务记录、平台登录状态都不会被覆盖。</div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">本地字幕（离线） <span class="badge" id="asrBadge">检测中…</span></div>
+          <div class="field">
+            <label class="lbl">字幕识别方式</label>
+            <select id="setAsrMode" class="input">
+              <option value="auto">自动（本地优先，失败回退云端）</option>
+              <option value="local">仅本地离线（不联网、不耗云端算力）</option>
+              <option value="cloud">仅云端 fun-asr</option>
+            </select>
+            <div class="help" id="asrInfo">本机 Paraformer 中文模型，识别后直接生成 SRT；模型缺失时才回退云端。</div>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <button class="btn small secondary" id="btnAsrTest"><svg><use href="#i-refresh"/></svg>检测本地模型</button>
+            <span class="test-note" id="asrNote"></span>
+          </div>
+        </div>
+        <div class="panel admin-only" id="adminExitPanel">
+          <div class="panel-title">管理员模式</div>
+          <div class="help">当前为本机管理员模式：显示接入参数、生成引擎与出厂配置。</div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn small secondary" id="btnAdminLogout">退出管理员</button>
+            <span class="test-note" id="adminNote">连续点击侧边栏「设置」图标 5 次可再次进入</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 订单管理（仅管理员） ===== -->
+    <section id="tab-orders" class="tab">
+      <div class="panel" id="licenseIssuePanel">
+        <div class="panel-title-row">
+          <div class="panel-title" style="margin:0">授权码生成器 <span class="opt">直接签发，立即生效</span></div>
+          <span class="help" style="margin:0;padding:0">免费版 1 台 · 进阶版 1 台 · 企业版 6 台</span>
+        </div>
+        <div class="help">按版本生成授权码。设备码可留空，客户首次激活时自动绑定；填写则提前锁定该设备。</div>
+        <input type="hidden" id="issueEdition" value="pro">
+        <input type="hidden" id="issuePlan" value="1y">
+        <div class="issue-pick">
+          <div class="issue-pick-row">
+            <div class="issue-pick-label">免费版 <span>¥0 · 长期可用</span></div>
+            <div class="issue-chips">
+              <button type="button" class="issue-chip" data-edition="free" data-plan="free">永久 · 1 台</button>
+            </div>
+          </div>
+          <div class="issue-pick-row">
+            <div class="issue-pick-label">进阶版 <span>¥399 / 年（1 台）</span></div>
+            <div class="issue-chips">
+              <button type="button" class="issue-chip active" data-edition="pro" data-plan="1y">1 年 · 1 台</button>
+            </div>
+          </div>
+          <div class="issue-pick-row">
+            <div class="issue-pick-label">企业版 <span>¥1299 / 年（6 台）</span></div>
+            <div class="issue-chips">
+              <button type="button" class="issue-chip" data-edition="ent" data-plan="1y">1 年 · 6 台</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-grid two" style="margin-top:12px">
+          <div class="field"><label class="lbl">客户设备码 <span class="opt">可留空</span></label><input id="issueMachine" class="input" maxlength="16" placeholder="如 SZPMG6EGHHHB"></div>
+          <div class="field"><label class="lbl">备注 <span class="opt">选填</span></label><input id="issueNote" class="input" maxlength="80" placeholder="客户昵称 / 订单号 / 渠道"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="btnIssueLicense" type="button"><svg><use href="#i-key"/></svg>生成授权码</button>
+          <span class="help" id="issueHint" style="margin:0;padding:0"></span>
+        </div>
+        <div class="issue-result hidden" id="issueResult">
+          <div class="issue-key-row"><b id="issueKey">—</b><button class="btn small secondary" id="issueCopy" type="button">复制授权码</button></div>
+          <div class="issue-meta" id="issueMeta"></div>
+        </div>
+      </div>
+
+      <div class="orders-stats" id="ordersStats"></div>
+      <div class="panel">
+        <div class="orders-toolbar">
+          <input id="ordersQ" class="input" placeholder="搜索订单号 / 授权码 / 设备码 / 交易号 / 备注">
+          <select id="ordersStatus" class="input">
+            <option value="">全部状态</option>
+            <option value="pending">待支付</option>
+            <option value="paid">已支付</option>
+            <option value="closed">已关闭</option>
+            <option value="refunded">已退款</option>
+          </select>
+          <select id="ordersEdition" class="input">
+            <option value="">全部版本</option>
+            <option value="pro">进阶版</option>
+            <option value="ent">企业版</option>
+          </select>
+          <select id="ordersPlan" class="input">
+            <option value="">全部年限</option>
+            <option value="1y">1 年</option>
+          </select>
+          <button class="btn primary" id="ordersSearchBtn"><svg><use href="#i-refresh"/></svg>查询</button>
+        </div>
+        <div class="orders-table-wrap">
+          <table class="orders-table">
+            <thead><tr>
+              <th>订单号</th><th>套餐</th><th>金额</th><th>状态</th><th>授权码</th><th>设备</th><th>创建时间</th><th>操作</th>
+            </tr></thead>
+            <tbody id="ordersBody"><tr><td colspan="8" class="orders-empty">正在读取订单…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="orders-pager" id="ordersPager"></div>
+      </div>
+      <div class="panel" id="ordersServerPanel">
+        <div class="panel-title">授权服务连接</div>
+        <div class="field">
+          <label class="lbl">授权服务地址 <span class="opt">例如 https://license.example.com</span></label>
+          <div class="row"><input id="setLicenseServer" class="input" placeholder="未配置时无法下单/查订单"><button class="btn secondary" id="btnSaveLicenseServer">保存</button></div>
+          <div class="help">订单、支付回调、授权签发都在这个服务上；客户端只做代理和离线验签。</div>
+        </div>
+        <div class="field">
+          <label class="lbl">管理员令牌 <span class="opt">服务端 DGV_ADMIN_TOKEN</span></label>
+          <input id="setLicenseAdminToken" class="input" type="password" placeholder="仅管理方本机填写">
+        </div>
+      </div>
+
+      <div class="panel" id="ordersPlansPanel">
+        <div class="panel-title">套餐价格（元 / 年）</div>
+        <div class="help">修改后立即生效。免费版固定 0 元、1 台电脑；进阶版 1 台；企业版 6 台。</div>
+        <div class="form-grid two" style="margin-top:12px">
+          <div class="field"><label class="lbl">进阶版 · 1 年</label><input id="planPro1y" class="input" inputmode="decimal"></div>
+          <div class="field"><label class="lbl">企业版 · 1 年</label><input id="planEnt1y" class="input" inputmode="decimal"></div>
+        </div>
+        <button class="btn secondary" id="btnSavePlans">保存价格</button>
+      </div>
+
+      <div class="panel" id="ordersPayPanelAdmin">
+        <div class="panel-title">聚合支付配置</div>
+        <div class="help">没有真实服务商参数时保持 manual，只走管理员手动确认到账。</div>
+        <div class="form-grid two" style="margin-top:12px">
+          <div class="field"><label class="lbl">通道类型</label><select id="payProvider" class="input"><option value="manual">手动确认（manual）</option><option value="generic">聚合支付（generic）</option></select></div>
+          <div class="field"><label class="lbl">签名头</label><input id="paySignHeader" class="input" placeholder="X-DGV-Signature"></div>
+          <div class="field"><label class="lbl">下单接口 create_url</label><input id="payCreateUrl" class="input" placeholder="https://..."></div>
+          <div class="field"><label class="lbl">查单接口 query_url</label><input id="payQueryUrl" class="input" placeholder="https://..."></div>
+          <div class="field"><label class="lbl">回调地址 notify_url</label><input id="payNotifyUrl" class="input" placeholder="https://license.example.com/api/payments/notify/generic"></div>
+          <div class="field"><label class="lbl">应用 ID / 商户号</label><div class="row"><input id="payAppId" class="input" placeholder="app_id"><input id="payMchId" class="input" placeholder="mch_id"></div></div>
+          <div class="field"><label class="lbl">签名密钥 api_key</label><input id="payApiKey" class="input" type="password" placeholder="留空则不修改"></div>
+        </div>
+        <button class="btn secondary" id="btnSavePayment">保存支付配置</button>
+      </div>
+    </section>
+
+    <!-- ===== 数据看板（仅管理员） ===== -->
+    <section id="tab-dashboard" class="tab">
+      <div class="dash-toolbar">
+        <div class="dash-range" id="dashRange">
+          <button type="button" data-days="7">近 7 天</button>
+          <button type="button" data-days="30" class="active">近 30 天</button>
+          <button type="button" data-days="90">近 90 天</button>
+        </div>
+        <label class="chk dash-chk"><input type="checkbox" id="dashIncludeAdmin"><span>含管理端本机数据</span></label>
+        <button class="btn secondary" id="btnDashRefresh" type="button"><svg><use href="#i-refresh"/></svg>刷新</button>
+        <span class="dash-stamp" id="dashStamp"></span>
+      </div>
+      <div class="dash-tip" id="dashTip">数据由用户端自动上报：前台使用时长、混剪/发布/文案/语音等调用量，打开软件即开始累计。</div>
+      <div class="dash-kpis" id="dashKpis"></div>
+
+      <div class="dash-grid">
+        <div class="panel dash-panel wide">
+          <div class="panel-title-row">
+            <div class="panel-title" style="margin:0">营收趋势 <span class="opt" id="dashRevSum"></span></div>
+            <span class="help" style="margin:0;padding:0">按支付到账日期统计</span>
+          </div>
+          <div class="dash-bars" id="dashRevChart"></div>
+        </div>
+        <div class="panel dash-panel">
+          <div class="panel-title">收入构成</div>
+          <div class="dash-rows" id="dashRevMix"></div>
+        </div>
+
+        <div class="panel dash-panel wide">
+          <div class="panel-title-row">
+            <div class="panel-title" style="margin:0">使用时长趋势 <span class="opt">小时 / 天</span></div>
+            <span class="help" style="margin:0;padding:0">仅统计前台活跃时间</span>
+          </div>
+          <div class="dash-bars" id="dashUseChart"></div>
+        </div>
+        <div class="panel dash-panel">
+          <div class="panel-title">使用时长结构</div>
+          <div class="dash-rows" id="dashUseStats"></div>
+        </div>
+
+        <div class="panel dash-panel">
+          <div class="panel-title">用户规模与留存</div>
+          <div class="dash-rows" id="dashUserStats"></div>
+        </div>
+        <div class="panel dash-panel">
+          <div class="panel-title">功能使用占比</div>
+          <div class="dash-feat" id="dashFeatures"></div>
+        </div>
+        <div class="panel dash-panel">
+          <div class="panel-title">活跃时段 <span class="opt">前台分钟</span></div>
+          <div class="dash-hours" id="dashHours"></div>
+        </div>
+
+        <div class="panel dash-panel">
+          <div class="panel-title">授权与运营</div>
+          <div class="dash-rows" id="dashOps"></div>
+        </div>
+        <div class="panel dash-panel halfwide">
+          <div class="panel-title">重度用户 TOP 12 <span class="opt">按累计使用时长</span></div>
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead><tr><th>设备码</th><th>版本</th><th>累计时长</th><th>混剪</th><th>发布</th><th>会话</th><th>最近活跃</th></tr></thead>
+              <tbody id="dashTopBody"><tr><td colspan="7" class="orders-empty">正在读取…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 用户建议（仅管理员） ===== -->
+    <section id="tab-feedback" class="tab">
+      <div class="panel">
+        <div class="feedback-head">
+          <div>
+            <div class="panel-title">用户建议列表 <span class="opt" id="feedbackCount"></span></div>
+            <div class="help">用户从左侧「建议 / 需求」直接发来的内容。可标记已处理或删除。</div>
+          </div>
+          <div class="feedback-tools">
+            <select id="feedbackStatus" class="input">
+              <option value="">全部</option>
+              <option value="new">未处理</option>
+              <option value="read">已读</option>
+              <option value="done">已处理</option>
+            </select>
+            <input id="feedbackQ" class="input" placeholder="搜索内容 / 设备码">
+            <button class="btn primary" id="btnFeedbackRefresh" type="button"><svg><use href="#i-refresh"/></svg>刷新</button>
+          </div>
+        </div>
+        <div class="feedback-list" id="feedbackList"></div>
+        <div class="feedback-empty hidden" id="feedbackEmpty">暂时没有用户建议。</div>
+        <div class="orders-pager" id="feedbackPager"></div>
+      </div>
+    </section>
+
+    <!-- ===== 管理员设置（仅管理方本机可见） ===== -->
+    <section id="tab-admin" class="tab">
+      <div class="settings-grid">
+        <div class="panel">
+          <div class="panel-title">接入配置（阿里云百炼）</div>
+          <div class="field">
+            <label class="lbl">API Key <span class="req">必填</span></label>
+            <input id="setKey" class="input" type="password" placeholder="sk-…（已配置则留空即可）" autocomplete="off">
+            <div class="help">在阿里云百炼控制台获取：<a href="https://bailian.console.aliyun.com/" target="_blank">bailian.console.aliyun.com</a> → 右上角 API-KEY 管理</div>
+          </div>
+          <div class="field">
+            <label class="lbl">业务空间 ID <span class="opt">可选</span></label>
+            <input id="setWorkspace" class="input" placeholder="如 1234567890abcdef（百炼控制台 → 业务空间详情）">
+            <div class="help">填写后可启用「业务空间专属域名」，新版接口更稳定（推荐）。</div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label class="lbl">地域</label>
+              <select id="setRegion" class="input">
+                <option value="cn-beijing">华北2（北京）</option>
+                <option value="ap-southeast-1">新加坡</option>
+                <option value="us-east-1">美国（弗吉尼亚）</option>
+                <option value="eu-central-1">欧洲（法兰克福）</option>
+              </select>
+            </div>
+            <div class="field chk-field">
+              <label class="lbl">&nbsp;</label>
+              <label class="chk"><input type="checkbox" id="setWsDomain"><span>使用业务空间专属域名</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">语音合成（TTS · CosyVoice）</div>
+          <div class="form-grid two">
+            <div class="field">
+              <label class="lbl">模型</label>
+              <select id="setTtsModel" class="input">
+                <option value="cosyvoice-v3-flash">cosyvoice-v3-flash（推荐）</option>
+                <option value="cosyvoice-v3-plus">cosyvoice-v3-plus（高表现力）</option>
+                <option value="cosyvoice-v3.5-flash">cosyvoice-v3.5-flash</option>
+                <option value="cosyvoice-v3.5-plus">cosyvoice-v3.5-plus</option>
+                <option value="cosyvoice-v2">cosyvoice-v2</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl">默认音色</label>
+              <select id="setTtsVoice" class="input"></select>
+              <div class="help">官方音色列表：<a href="https://help.aliyun.com/zh/model-studio/cosyvoice-voice-list" target="_blank">查看</a>；声音复刻音色 ID 可直接填写</div>
+            </div>
+            <div class="field">
+              <label class="lbl">语速 <span id="setRateVal">1.0</span></label>
+              <input id="setTtsRate" class="input range" type="range" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+        </div>
+        <div class="panel" data-feature="digital-human">
+          <div class="panel-title">数字人视频（生成引擎）</div>
+          <div class="field">
+            <label class="lbl">视频生成引擎</label>
+            <select id="setProvider" class="input">
+              <option value="aliyun">阿里万相 wan2.6-i2v-flash（音频对口型 · 默认）</option>
+              <option value="kling">可灵 Avatar（图片+音频对口型 · 口型效果业界领先）</option>
+            </select>
+            <div class="help" id="providerHelp">阿里万相：使用上方阿里云 API Key 即可生成。</div>
+          </div>
+          <div id="klingFields" style="display:none">
+            <div class="form-grid two">
+              <div class="field">
+                <label class="lbl">可灵 app_id</label>
+                <input id="setKlingKey" class="input" placeholder="可灵开发者平台 → 应用信息 → app_id">
+              </div>
+              <div class="field">
+                <label class="lbl">可灵 api_secret</label>
+                <input id="setKlingSecret" class="input" type="password" placeholder="api_secret">
+              </div>
+            </div>
+            <div class="form-grid two">
+              <div class="field">
+                <label class="lbl">数字人模型名</label>
+                <input id="setKlingModel" class="input" placeholder="kling-v1-avatar（开通后按平台实际模型名填写）">
+              </div>
+              <div class="field">
+                <label class="lbl">接口域名</label>
+                <input id="setKlingBase" class="input" placeholder="https://api.klingai.com">
+              </div>
+            </div>
+            <div class="help">开通路径：可灵开发者平台（app.klingai.com）→ 控制台 → 开通「数字人 Avatar」能力 → 获取 app_id / api_secret。保存后即可切换。</div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label class="lbl">视频模型</label>
+              <select id="setVideoModel" class="input">
+                <option value="wan2.5-i2v-preview">wan2.5-i2v-preview（对口型 · 最长10秒）</option>
+                <option value="wan2.6-i2v-flash">wan2.6-i2v-flash（对口型 · 最长15秒）</option>
+                <option value="wan2.6-i2v">wan2.6-i2v（对口型 · 最长15秒）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl">默认时长（秒）</label>
+              <select id="setDuration" class="input"></select>
+            </div>
+            <div class="field">
+              <label class="lbl">默认分辨率</label>
+              <select id="setRes" class="input">
+                <option value="480P">480P</option>
+                <option value="720P" selected>720P</option>
+                <option value="1080P">1080P</option>
+              </select>
+            </div>
+            <div class="field chk-field">
+              <label class="lbl">&nbsp;</label>
+              <label class="chk"><input type="checkbox" id="setWatermark"><span>添加「AI生成」水印</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl">画面提示词（对口型驱动）</label>
+            <textarea id="setVideoPrompt" class="textarea" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="panel" data-feature="digital-human">
+          <div class="panel-title">形象生成（文生图）</div>
+          <div class="form-grid two">
+            <div class="field">
+              <label class="lbl">模型</label>
+              <select id="setImageModel" class="input">
+                <option value="wan2.5-t2i-preview">wan2.5-t2i-preview</option>
+                <option value="wan2.6-t2i">wan2.6-t2i</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl">图片尺寸</label>
+              <select id="setImageSize" class="input">
+                <option value="1024*1024">1024×1024</option>
+                <option value="1280*1280">1280×1280</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">运行与调试</div>
+          <div class="form-grid two">
+            <div class="field">
+              <label class="lbl">服务端口</label>
+              <input id="setPort" class="input" type="number" min="1024" max="65535">
+            </div>
+            <div class="field chk-field">
+              <label class="lbl">&nbsp;</label>
+              <label class="chk"><input type="checkbox" id="setDemoMode"><span>模拟模式（不调用真实 API）</span></label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="btnSaveCfg"><svg><use href="#i-check"/></svg>保存配置</button>
+            <button class="btn secondary" id="btnTestCfg"><svg><use href="#i-mic"/></svg>测试连接</button>
+            <span class="test-note" id="testNote"></span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">出厂配置（分发给用户前）</div>
+          <div class="field">
+            <div class="help">把当前接入参数（API Key、语音合成、生成引擎、形象生成、更新源）导出为 data/factory.json，随安装包一起分发；用户首次安装即按这套配置运行，界面上不显示、也不能修改。</div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn small primary" id="btnExportFactory"><svg><use href="#i-copy"/></svg>导出出厂配置</button>
+              <span class="test-note" id="factoryNote"></span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="help">包含的配置项：API Key、业务空间、地域、语音模型与音色、语速、视频引擎与模型、分辨率、提示词、形象生成模型与尺寸、更新源。不包含授权码、设备码、端口、视频保存目录、任务与素材。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== 新建形象弹窗 ===== -->
+<div class="modal-mask hidden" id="modalNewAvatar">
+  <div class="modal">
+    <div class="modal-head"><h3>新建形象</h3><button class="icon-btn" data-close="modalNewAvatar"><svg><use href="#i-x"/></svg></button></div>
+    <div class="seg">
+      <button class="seg-btn active" data-seg="up">上传图片</button>
+      <button class="seg-btn" data-seg="ai">AI 生成</button>
+    </div>
+    <div class="seg-body" id="seg-up">
+      <div class="drop" id="dropZone">
+        <svg><use href="#i-upload"/></svg>
+        <p>点击或拖拽图片到这里</p>
+        <p class="small">支持 JPG / PNG / WEBP / BMP，≤ 20MB，正面清晰人像效果最佳</p>
+        <input type="file" id="upFile" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+      </div>
+      <div class="preview-row hidden" id="upPreviewRow"><img id="upPreview" alt="预览"><button class="btn ghost small" id="upPreviewClear">移除</button></div>
+      <div class="field">
+        <label class="lbl">形象名称</label>
+        <input id="upName" class="input" maxlength="20" placeholder="如：知性女声 · 小纯">
+      </div>
+      <button class="btn primary" id="btnUploadAvatar"><svg><use href="#i-upload"/></svg>创建形象</button>
+    </div>
+    <div class="seg-body hidden" id="seg-ai">
+      <div class="field">
+        <label class="lbl">形象描述（提示词）</label>
+        <textarea id="aiPrompt" class="textarea" rows="4" placeholder="例如：一位30岁的中国女性，知性温婉，黑色长发，穿浅蓝色衬衫，正面半身像，棚拍灯光，浅灰背景"></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl">形象名称</label>
+        <input id="aiName" class="input" maxlength="20" placeholder="如：AI 知性女声">
+      </div>
+      <div class="hint-row warn" id="aiWarn"></div>
+      <button class="btn primary" id="btnAiAvatar"><svg><use href="#i-spark"/></svg>AI 生成形象</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 编辑形象弹窗 ===== -->
+<div class="modal-mask hidden" id="modalEdit">
+  <div class="modal sm">
+    <div class="modal-head"><h3>编辑形象</h3><button class="icon-btn" data-close="modalEdit"><svg><use href="#i-x"/></svg></button></div>
+    <div class="field">
+      <label class="lbl">形象名称</label>
+      <input id="editName" class="input" maxlength="20">
+    </div>
+    <div class="field">
+      <label class="lbl">绑定音色（可选，生成时自动使用）</label>
+      <input id="editVoice" class="input" list="voiceList" placeholder="留空则使用设置中的默认音色">
+    </div>
+    <div class="btn-row"><button class="btn primary" id="btnEditSave">保存</button></div>
+  </div>
+</div>
+
+<!-- ===== 重新生成弹窗 ===== -->
+<div class="modal-mask hidden" id="modalRegen">
+  <div class="modal sm">
+    <div class="modal-head"><h3>AI 重新生成形象</h3><button class="icon-btn" data-close="modalRegen"><svg><use href="#i-x"/></svg></button></div>
+    <div class="field">
+      <label class="lbl">形象描述（提示词）</label>
+      <textarea id="regenPrompt" class="textarea" rows="4"></textarea>
+      <div class="help">留空将基于当前形象名称自动生成描述。生成后将替换当前形象图片。</div>
+    </div>
+    <div class="btn-row"><button class="btn primary" id="btnRegenGo"><svg><use href="#i-refresh"/></svg>开始重新生成</button></div>
+  </div>
+</div>
+
+<!-- ===== 新建音色弹窗 ===== -->
+<div class="modal-mask hidden" id="modalNewVoice">
+  <div class="modal">
+    <div class="modal-head"><h3>新建音色（声音克隆）</h3><button class="icon-btn" data-close="modalNewVoice"><svg><use href="#i-x"/></svg></button></div>
+    <div class="drop" id="voiceDrop">
+      <svg><use href="#i-upload"/></svg>
+      <p>点击或拖拽录音文件到这里</p>
+      <p class="small">推荐 10-30 秒清晰人声、安静环境、正常平稳语气；默认只取第一个文件（wav / mp3 / m4a，单个 ≤ 50MB）</p>
+      <input type="file" id="voiceFiles" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.amr,.pcm" multiple hidden>
+    </div>
+    <div class="file-list hidden" id="voiceFileList"></div>
+    <div class="field">
+      <label class="lbl">音色名称</label>
+      <input id="voiceName" class="input" maxlength="20" placeholder="如：我的声音">
+    </div>
+    <div class="field">
+      <label class="lbl">录音原文 <span class="opt">建议填写</span></label>
+      <textarea id="voiceRefText" class="textarea" rows="3" maxlength="300" placeholder="与录音逐字一致，如：这是我的声音，请用我的声音克隆我接下来要生成的所有视频内容……"></textarea>
+      <div class="help">留空会调用本地字幕模型自动识别；识别不准时请手填，否则会直接影响音色贴合度。</div>
+    </div>
+    <div class="hint-row warn" id="voiceWarn"></div>
+    <button class="btn primary" id="btnCreateVoice"><svg><use href="#i-spark"/></svg>创建音色</button>
+  </div>
+</div>
+
+<!-- ===== 重命名音色弹窗 ===== -->
+<div class="modal-mask hidden" id="modalVoiceEdit">
+  <div class="modal sm">
+    <div class="modal-head"><h3>重命名音色</h3><button class="icon-btn" data-close="modalVoiceEdit"><svg><use href="#i-x"/></svg></button></div>
+    <div class="field">
+      <label class="lbl">音色名称</label>
+      <input id="voiceEditName" class="input" maxlength="20">
+    </div>
+    <div class="hint-row help">音色名称仅保存在本机。</div>
+    <div class="btn-row"><button class="btn primary" id="btnVoiceEditSave">保存</button></div>
+  </div>
+</div>
+
+<!-- ===== 确认弹窗 ===== -->
+<div class="modal-mask hidden" id="modalConfirm">
+  <div class="modal sm">
+    <div class="modal-head"><h3 id="confirmTitle">确认操作</h3><button class="icon-btn" data-close="modalConfirm"><svg><use href="#i-x"/></svg></button></div>
+    <p class="confirm-msg" id="confirmMsg"></p>
+    <div class="btn-row"><button class="btn danger" id="confirmOk">确认</button><button class="btn secondary" data-close="modalConfirm">取消</button></div>
+  </div>
+</div>
+
+<!-- ===== 软件更新弹窗 ===== -->
+<div class="modal-mask hidden" id="modalUpdate">
+  <div class="modal upd-modal">
+    <div class="modal-head">
+      <h3>软件更新</h3>
+      <button class="icon-btn" data-close="modalUpdate"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="upd-body" id="updBody"></div>
+    <div class="upd-foot" id="updFoot"></div>
+  </div>
+</div>
+
+<!-- ===== 功能预告弹窗（用户端订阅功能） ===== -->
+<div class="modal-mask hidden" id="modalComingSoon">
+  <div class="modal sm">
+    <div class="modal-head"><h3 id="comingTitle">功能即将上架</h3><button class="icon-btn" data-close="modalComingSoon"><svg><use href="#i-x"/></svg></button></div>
+    <p class="confirm-msg" id="comingMsg">该功能预计 12 月 15 日上架，可联系客服单独订阅。</p>
+    <div class="btn-row"><button class="btn primary" data-close="modalComingSoon">我知道了</button></div>
+  </div>
+</div>
+
+<!-- ===== 授权到期提示 ===== -->
+<div class="modal-mask hidden" id="modalLicenseLock">
+  <div class="modal sm">
+    <div class="modal-head"><h3 id="lockTitle">授权已到期</h3><button class="icon-btn" data-close="modalLicenseLock"><svg><use href="#i-x"/></svg></button></div>
+    <p class="confirm-msg" id="lockMsg">授权已到期。视频库、音色库仍可查看，发布、混剪、生成已暂停，续费后自动恢复。</p>
+    <div class="lock-actions">
+      <button class="btn primary big" id="btnLockSubscribe" type="button"><svg><use href="#i-bolt"/></svg>立即续费</button>
+      <button class="btn secondary big" id="btnLockBrowse" type="button">仅查看已有内容</button>
+    </div>
+    <div class="lock-or">已有授权码？</div>
+    <div class="field">
+      <div class="row">
+        <input id="lockKey" class="input" placeholder="DGV-XXXX-XXXX-XXXX" autocomplete="off">
+        <button class="btn small primary" id="btnLockActivate" type="button"><svg><use href="#i-key"/></svg>激活</button>
+      </div>
+    </div>
+    <div class="alert-box error" id="lockWarn" hidden>
+      <div class="alert-bar"></div>
+      <div class="alert-body">
+        <div class="alert-title">授权失败</div>
+        <div class="alert-text" id="lockWarnText"></div>
+      </div>
+    </div>
+    <div class="hint-row">授权客服微信：<b id="lockWechat">dajing182</b>
+      <button class="btn small secondary" id="btnCopyLockWx" type="button" style="margin-left:8px"><svg><use href="#i-copy"/></svg>复制</button>
+    </div>
+    <div class="help">免费版与进阶版各 1 台电脑，企业版 6 台；续费在原到期日基础上顺延。</div>
+  </div>
+</div>
+
+<!-- ===== 订单详情 ===== -->
+<div class="modal-mask hidden" id="modalOrderDetail">
+  <div class="modal">
+    <div class="modal-head"><h3>订单详情</h3><button class="icon-btn" data-close="modalOrderDetail"><svg><use href="#i-x"/></svg></button></div>
+    <div id="orderDetailBody" class="order-detail-body">读取中…</div>
+    <div class="btn-row" id="orderDetailActions"></div>
+  </div>
+</div>
+
+<!-- ===== 管理员登录弹窗 ===== -->
+<div class="modal-mask hidden" id="modalAdminPwd">
+  <div class="modal sm">
+    <div class="modal-head"><h3>管理员登录</h3><button class="icon-btn" data-close="modalAdminPwd"><svg><use href="#i-x"/></svg></button></div>
+    <div class="field">
+      <label class="lbl">管理员口令</label>
+      <input id="adminPwdInput" class="input" type="password" autocomplete="off" placeholder="仅管理方本机使用">
+    </div>
+    <div class="hint-row help">登录后侧边栏底部出现「管理员设置」，可管理接入参数、生成引擎与出厂配置；用户端不显示该入口。</div>
+    <div class="btn-row"><button class="btn primary" id="btnAdminPwdOk">进入</button><button class="btn secondary" data-close="modalAdminPwd">取消</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<datalist id="voiceList"></datalist>
+
+<script src="/static/js/app.js?v=20261206plans5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
